@@ -1,0 +1,3 @@
+# ThinkTrace agent guide
+
+Read docs/PHASE_01_CHECKLIST.md and docs/ROADMAP.md first. Implement Phase 1 only; later phases require approval. Preserve working code and user changes. Use strict TypeScript, server components by default, shared accessible primitives, semantic tokens and reduced motion. Centralize authorization in server services. Never accept roles or user IDs from user edits. Never log tokens or credentials. Use PostgreSQL migrations; no destructive database or Git operations. Run formatting, lint, type checks, unit, integration, build and browser tests before release. Document actual results and blockers. Never fabricate learner progress or claim planned course content exists.

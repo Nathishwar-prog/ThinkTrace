@@ -1,0 +1,12 @@
+{
+  "name": "@thinktrace/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "dependencies": {
+    "eslint-config-next": "16.5.0"
+  }
+}

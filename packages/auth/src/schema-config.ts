@@ -1,0 +1,6 @@
+import { betterAuth } from "better-auth";
+import { admin } from "better-auth/plugins";
+export const auth = betterAuth({
+  plugins: [admin()],
+  rateLimit: { enabled: true, storage: "database" },
+});
