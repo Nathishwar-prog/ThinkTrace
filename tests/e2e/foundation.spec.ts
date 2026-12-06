@@ -213,12 +213,28 @@ test.describe.serial("verified learner journey", () => {
     await shot(page, "settings-dark");
     await page.goto("/dashboard");
     await shot(page, "dashboard-dark");
-    await page.getByRole("button", { name: "Collapse sidebar" }).click();
+    await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          new URL(response.url()).pathname === "/api/me/preferences" &&
+          response.request().method() === "PATCH" &&
+          response.ok(),
+      ),
+      page.getByRole("button", { name: "Collapse sidebar" }).click(),
+    ]);
     await page.reload();
     await expect(
       page.getByRole("button", { name: "Expand sidebar" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Expand sidebar" }).click();
+    await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          new URL(response.url()).pathname === "/api/me/preferences" &&
+          response.request().method() === "PATCH" &&
+          response.ok(),
+      ),
+      page.getByRole("button", { name: "Expand sidebar" }).click(),
+    ]);
     await page.keyboard.press("Control+k");
     await page
       .getByRole("textbox", { name: "Search workspace" })

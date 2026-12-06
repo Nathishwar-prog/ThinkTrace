@@ -134,3 +134,7 @@ Account/session guards, profile/preferences, shared design tokens/components, cu
 **PHASE 1 COMPLETE AND VERIFIED.**
 
 The local completion gate passed before release. The annotated `v0.1.0` tag identifies this Phase 1 release; no later phase is included. Hosted deployment and remote CI execution are separate from the completed local verification.
+
+## Post-release verification patch
+
+The initial remote run exposed a browser test reload racing the sidebar preference PATCH. Version v0.1.1 waits for the successful mutation before reload and preserves all persistence assertions. It also masks the disposable CI authentication secret and corrects the PostgreSQL health database. Local regression: 45 unit/component, 14 integration and 11 browser tests passed; lint, types and production build passed. Original v0.1.0 is retained unchanged.

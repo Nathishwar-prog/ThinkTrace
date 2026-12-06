@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1 — Phase 1 verification patch
+
+- Await sidebar preference persistence before the browser test reloads, fixing a CI timing race.
+- Mask the ephemeral CI auth secret and target the configured database in its health check.
+- Reverified 45 unit/component, 14 integration, and 11 browser tests, lint, types and production build.
+
 ## v0.1.0 — Application Foundation
 
 Released 6 December 2026 after the local Phase 1 completion gate passed.

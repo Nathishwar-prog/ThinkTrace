@@ -19,7 +19,7 @@ jobs:
           POSTGRES_DB: thinktrace_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U thinktrace"
+          --health-cmd "pg_isready -U thinktrace -d thinktrace_test"
           --health-interval 5s --health-timeout 3s --health-retries 10
       mailpit:
         image: axllent/mailpit:v1.27
@@ -44,7 +44,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Generate ephemeral authentication secret
-        run: node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'BETTER_AUTH_SECRET=' + require('crypto').randomBytes(48).toString('hex') + '\n')"
+        run: node -e "const secret = require('crypto').randomBytes(48).toString('hex'); console.log('::add-mask::' + secret); require('fs').appendFileSync(process.env.GITHUB_ENV, 'BETTER_AUTH_SECRET=' + secret + '\n')"
       - name: Create local environment file for CLI commands
         run: node -e "require('fs').writeFileSync('.env', '')"
       - run: pnpm format:check
