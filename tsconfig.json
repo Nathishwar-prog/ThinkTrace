@@ -1,4 +1,15 @@
 {
   "extends": "./packages/typescript-config/base.json",
-  "include": ["tests/**/*.ts", "tests/**/*.tsx", "*.config.ts"]
+  "include": [
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "*.config.ts",
+    "scripts/**/*.ts"
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./apps/web/*"]
+    }
+  }
 }

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "two-pointers-opposite-pointers-01",
+    "lessonId": "two-pointers-opposite-pointers",
+    "type": "numeric",
+    "prompt": "What is 2+7 for the successful pair in the worked example?",
+    "options": [],
+    "answer": 9,
+    "explanation": "For [1,2,4,7,11] and target 9, endpoints sum to 12, so move right from 4 to 3. Now 1+7=8, so move left to 1. Then 2+7=9, yielding indices 1 and 3. The pointers always refer to distinct positions while left<right.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "two-pointers-opposite-pointers-02",
+    "lessonId": "two-pointers-opposite-pointers",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains opposite-direction pointers?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "two-pointers-opposite-pointers-03",
+    "lessonId": "two-pointers-opposite-pointers",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for opposite-direction pointers.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "O(n) time and O(1) auxiliary space on already sorted input. Sorting first costs additional time and can lose original indices unless they are stored with values."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "The elimination is invalid on unsorted input. Do not permit one element to pair with itself when the problem requires distinct indices. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

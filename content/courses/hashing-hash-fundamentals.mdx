@@ -1,0 +1,86 @@
+## Understanding
+
+A hash function maps a key to a hash value used to select a bucket. Different keys can share a hash or bucket; this is a collision, not proof of equality. A table must still compare keys. Consistent equality and hashing are essential: keys considered equal must have equal hashes.
+
+<LearningObjectives
+  items={[
+    "Explain hashing and hash functions using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+With a teaching bucket function key mod 5, keys 7 and 12 both map to bucket 2. Store both keys and distinguish them through equality checks. This tiny modulo example demonstrates collisions; it is not a recommended production hash for adversarial input.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries.
+
+## Complexity
+
+Expected constant-time lookup requires assumptions about hash distribution and bounded load factor. A bad collision pattern can cause linear lookup in simple chaining. Hashing a long string also costs time proportional to inspected key length.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Never use hash equality as key equality. Mutating fields used in a key’s hash after insertion can make the entry unreachable through normal lookup.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries.",
+    "Expected constant-time lookup requires assumptions about hash distribution and bounded load factor. A bad collision pattern can cause linear lookup in simple chaining. Hashing a long string also costs time proportional to inspected key length.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Place 2,7,12,3 into five buckets using chaining. Count comparisons when searching for 12 under insertion-order chains.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A hash function maps a key to a hash value used to select a bucket.",
+    "A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries.",
+    "Expected constant-time lookup requires assumptions about hash distribution and bounded load factor. A bad collision pattern can cause linear lookup in simple chaining. Hashing a long string also costs time proportional to inspected key length.",
+  ]}
+/>
+
+## Further reading
+
+- [Hash maps](/docs/hashing/maps)
+- [Hash sets](/docs/hashing/sets)

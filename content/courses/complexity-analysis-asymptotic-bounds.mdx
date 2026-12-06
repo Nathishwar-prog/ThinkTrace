@@ -1,0 +1,86 @@
+## Understanding
+
+Big O is an asymptotic upper bound, Big Omega a lower bound, and Big Theta a matching upper and lower bound. They describe functions, not automatically worst, best and average cases. You can give an upper bound on a best-case function or a tight bound on a worst-case function. Prefer a useful tight bound when you can justify it.
+
+<LearningObjectives
+  items={[
+    "Explain big o, big omega, and big theta using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For T(n)=3n+7 and n at least 7, T(n) is at least 3n and at most 4n. Constants 3 and 4 sandwich it between linear functions, proving Theta(n). It is also O(n²), but that looser statement hides information.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them.
+
+## Complexity
+
+Dominant terms determine polynomial growth: 2n²+100n+8 is Theta(n²). Logarithm bases differ by a constant factor. Expected and amortized bounds answer different questions from worst-case bounds.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not equate Omega with best case. Do not drop a variable factor: O(nk) becomes O(n) only if k is bounded independently of n.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them.",
+    "Dominant terms determine polynomial growth: 2n\u00b2+100n+8 is Theta(n\u00b2). Logarithm bases differ by a constant factor. Expected and amortized bounds answer different questions from worst-case bounds.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Show constants and a threshold for 5n+12 being Theta(n). Explain why this says nothing about a particular CPU.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Big O is an asymptotic upper bound, Big Omega a lower bound, and Big Theta a matching upper and lower bound.",
+    "For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them.",
+    "Dominant terms determine polynomial growth: 2n\u00b2+100n+8 is Theta(n\u00b2). Logarithm bases differ by a constant factor. Expected and amortized bounds answer different questions from worst-case bounds.",
+  ]}
+/>
+
+## Further reading
+
+- [Big O notation](/docs/complexity/big-o)
+- [Big Omega and Big Theta](/docs/complexity/omega-theta)

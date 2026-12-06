@@ -1,0 +1,70 @@
+[
+  {
+    "id": "complexity-analysis-efficiency-01",
+    "lessonId": "complexity-analysis-efficiency",
+    "type": "numeric",
+    "prompt": "How many comparisons find 2 in [9,4,7,2] using linear search?",
+    "options": [],
+    "answer": 4,
+    "explanation": "Searching [9,4,7,2] for 2 checks four values; searching for 9 checks one; searching for 5 checks all four and fails. A single input does not establish the worst case. For length n, an absent target forces n equality comparisons.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "complexity-analysis-efficiency-02",
+    "lessonId": "complexity-analysis-efficiency",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains introduction to algorithm efficiency?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "A linear search can stop at the first match because the contract requests any matching index. If it reaches the end, every position has been ruled out. The number of ruled-out positions increases by one per failed comparison."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "A linear search can stop at the first match because the contract requests any matching index. If it reaches the end, every position has been ruled out. The number of ruled-out positions increases by one per failed comparison. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "complexity-analysis-efficiency-03",
+    "lessonId": "complexity-analysis-efficiency",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for introduction to algorithm efficiency.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Best-case Theta(1), worst-case Theta(n), and O(1) auxiliary space. Average cost requires a distribution over targets and positions; it is not automatically the mean of best and worst."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not report milliseconds as a universal complexity. Allocation, caching and interpreter overhead influence benchmarks without changing the abstract count. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

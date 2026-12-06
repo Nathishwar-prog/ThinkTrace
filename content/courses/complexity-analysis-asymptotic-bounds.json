@@ -1,0 +1,28 @@
+{
+  "id": "complexity-analysis-asymptotic-bounds",
+  "slug": "asymptotic-bounds",
+  "moduleId": "module-4",
+  "title": "Big O, Big Omega, and Big Theta",
+  "description": "Big O is an asymptotic upper bound, Big Omega a lower bound, and Big Theta a matching upper and lower bound.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["complexity-analysis", "asymptotic-bounds"],
+  "prerequisites": ["complexity-analysis-efficiency"],
+  "objectives": [
+    "Explain big o, big omega, and big theta using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "complexity-analysis-asymptotic-bounds-01",
+    "complexity-analysis-asymptotic-bounds-02",
+    "complexity-analysis-asymptotic-bounds-03"
+  ],
+  "documentation": ["complexity/big-o", "complexity/omega-theta"],
+  "examples": []
+}

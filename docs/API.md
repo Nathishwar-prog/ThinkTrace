@@ -40,3 +40,7 @@ Preference body:
 ```
 
 Errors: 400 invalid JSON, 401 unauthenticated, 403 unverified/invalid origin, 409 conflict/onboarding required, 413 oversized payload, 415 wrong content type, 422 validation, 429 rate limit, 500 safe unexpected error. No stack traces or database errors are returned. Auth endpoints include email signup/signin, signout, get-session, verification/resend, request-password-reset/reset-password, change-password, list-sessions and revoke-other-sessions; use the typed Better Auth client rather than duplicating its protocol.
+
+## Phase 2 extension
+
+Phase 2: GET /api/learning returns the current learner’s progress, bookmarks, notes, positions and recommendation. POST /api/learning accepts a strict discriminated action: start, complete, position, attempt, bookmark, note-save or note-delete. Identity is session-derived, mutation origin/body limits remain enforced, and durable rate limiting applies. GET /api/search?q= returns up to fifteen published results. See learning.ts for exact validated contracts. Content routes and /admin/content enforce existing learner/admin guards.

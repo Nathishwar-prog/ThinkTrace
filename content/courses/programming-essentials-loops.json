@@ -1,0 +1,28 @@
+{
+  "id": "programming-essentials-loops",
+  "slug": "loops",
+  "moduleId": "module-2",
+  "title": "Loops, iteration, and nested loops",
+  "description": "A loop repeats a transition while its condition holds.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["programming-essentials", "loops"],
+  "prerequisites": ["programming-essentials-conditions"],
+  "objectives": [
+    "Explain loops, iteration, and nested loops using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "programming-essentials-loops-01",
+    "programming-essentials-loops-02",
+    "programming-essentials-loops-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

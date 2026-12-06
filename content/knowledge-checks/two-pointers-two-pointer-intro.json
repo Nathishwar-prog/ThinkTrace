@@ -1,0 +1,70 @@
+[
+  {
+    "id": "two-pointers-two-pointer-intro-01",
+    "lessonId": "two-pointers-two-pointer-intro",
+    "type": "numeric",
+    "prompt": "How many nontrivial swaps reverse a five-element array?",
+    "options": [],
+    "answer": 2,
+    "explanation": "Reverse [1,2,3,4,5]. Start left=0,right=4; swap to obtain [5,2,3,4,1]. Move inward and swap indices 1 and 3, obtaining [5,4,3,2,1]. Stop when the pointers meet at index 2; the middle value is already in place.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "two-pointers-two-pointer-intro-02",
+    "lessonId": "two-pointers-two-pointer-intro",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains introduction to two pointers?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After k swaps, the outer k pairs are in their final reversed positions. Swapping the next endpoints extends this region and leaves only a smaller middle interval. The interval length decreases by two, guaranteeing termination."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After k swaps, the outer k pairs are in their final reversed positions. Swapping the next endpoints extends this region and leaves only a smaller middle interval. The interval length decreases by two, guaranteeing termination. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "two-pointers-two-pointer-intro-03",
+    "lessonId": "two-pointers-two-pointer-intro",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for introduction to two pointers.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Theta(n) time and O(1) auxiliary space for in-place reversal. A copied reverse requires O(n) output space. Empty and singleton arrays need no swaps."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not use left<=right and count a self-swap as necessary work. Reversal changes the original array; callers must agree to mutation. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "id": "arrays-array-patterns",
+  "slug": "array-patterns",
+  "moduleId": "module-7",
+  "title": "Array patterns and optimization",
+  "description": "Different array goals need different summaries.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["arrays", "array-patterns"],
+  "prerequisites": ["arrays-dynamic-arrays"],
+  "objectives": [
+    "Explain array patterns and optimization using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "arrays-array-patterns-01",
+    "arrays-array-patterns-02",
+    "arrays-array-patterns-03"
+  ],
+  "documentation": ["arrays/overview", "arrays/dynamic"],
+  "examples": ["array-tools"]
+}

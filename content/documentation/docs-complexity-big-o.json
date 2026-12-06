@@ -1,0 +1,14 @@
+{
+  "id": "docs-complexity-big-o",
+  "slug": "complexity/big-o",
+  "title": "Big O notation",
+  "description": "f(n) is O(g(n)) when constants c>0 and n0 exist such that 0<=f(n)<=c*g(n) for every n>=n0. This is an asymptotic upper bound.",
+  "category": "complexity",
+  "order": 5,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["complexity-analysis-asymptotic-bounds"],
+  "tags": ["complexity", "big-o", "big o notation"]
+}

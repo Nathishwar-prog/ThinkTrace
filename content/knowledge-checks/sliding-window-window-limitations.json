@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sliding-window-window-limitations-01",
+    "lessonId": "sliding-window-window-limitations",
+    "type": "numeric",
+    "prompt": "What is the true minimum length reaching sum at least 5 in [1,-1,5]?",
+    "options": [],
+    "answer": 1,
+    "explanation": "For [1,-1,5] and target 5, a positive-only shrinking method may see total 5, record length 3, remove 1 to get 4 and stop shrinking. It misses the length-1 window [5], because removing the next negative would increase the sum. This counterexample exposes the invalid monotonic assumption.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sliding-window-window-limitations-02",
+    "lessonId": "sliding-window-window-limitations",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains window patterns and limitations?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sliding-window-window-limitations-03",
+    "lessonId": "sliding-window-window-limitations",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for window patterns and limitations.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Valid two-boundary scans often take O(n) total movement. More general negative-value subarray problems may require prefix sums, hashing or monotonic structures, each with its own scope and analysis. Those deeper modules remain planned."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not transfer a positive-input proof to arbitrary integers. Do not confuse longest substring without repeats with longest subsequence without repeats. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

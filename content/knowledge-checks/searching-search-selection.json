@@ -1,0 +1,70 @@
+[
+  {
+    "id": "searching-search-selection-01",
+    "lessonId": "searching-search-selection",
+    "type": "numeric",
+    "prompt": "For 1,000 queries over 1,000 values, what is the worst-case scan comparison count?",
+    "options": [],
+    "answer": 1000000,
+    "explanation": "For 1,000 queries over an unchanged list of 1,000 values, scanning can make about one million comparisons in the worst case. Sorting once and binary-searching each query uses O(n log n + q log n) comparison work. The decision also depends on updates and the need to retain original order.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "searching-search-selection-02",
+    "lessonId": "searching-search-selection",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains selecting search algorithms and avoiding errors?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "searching-search-selection-03",
+    "lessonId": "searching-search-selection",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for selecting search algorithms and avoiding errors.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Linear search is O(n) per query. Sorted-array search is O(log n) per query after preprocessing; insertions can cost O(n). Hash exact lookup is expected O(1), with O(n) extra storage."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not count only query cost while hiding preprocessing or maintenance. A successful sample lookup does not establish that an input is sorted. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

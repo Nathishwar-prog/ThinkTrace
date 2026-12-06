@@ -1,0 +1,14 @@
+{
+  "id": "docs-sorting-quick",
+  "slug": "sorting/quick",
+  "title": "Quicksort",
+  "description": "Partition values around a pivot, then recursively sort the resulting regions. Partition schemes differ in their precise returned boundaries.",
+  "category": "sorting",
+  "order": 20,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["sorting-divide-conquer-sort"],
+  "tags": ["sorting", "quick", "quicksort"]
+}

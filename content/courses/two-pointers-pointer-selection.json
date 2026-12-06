@@ -1,0 +1,28 @@
+{
+  "id": "two-pointers-pointer-selection",
+  "slug": "pointer-selection",
+  "moduleId": "module-15",
+  "title": "Two-pointer pattern recognition",
+  "description": "Recognize pointer patterns by their invariant, not by the number of index variables.",
+  "order": 4,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["two-pointers", "pointer-selection"],
+  "prerequisites": ["two-pointers-read-write"],
+  "objectives": [
+    "Explain two-pointer pattern recognition using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "two-pointers-pointer-selection-01",
+    "two-pointers-pointer-selection-02",
+    "two-pointers-pointer-selection-03"
+  ],
+  "documentation": ["patterns/two-pointers"],
+  "examples": ["merge"]
+}

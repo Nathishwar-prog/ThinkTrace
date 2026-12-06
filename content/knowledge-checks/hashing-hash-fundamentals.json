@@ -1,0 +1,70 @@
+[
+  {
+    "id": "hashing-hash-fundamentals-01",
+    "lessonId": "hashing-hash-fundamentals",
+    "type": "numeric",
+    "prompt": "Which bucket receives key 12 under key mod 5?",
+    "options": [],
+    "answer": 2,
+    "explanation": "With a teaching bucket function key mod 5, keys 7 and 12 both map to bucket 2. Store both keys and distinguish them through equality checks. This tiny modulo example demonstrates collisions; it is not a recommended production hash for adversarial input.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "hashing-hash-fundamentals-02",
+    "lessonId": "hashing-hash-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains hashing and hash functions?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "A correct lookup visits the bucket or probe sequence in which insertion would place the key, then checks equality. Handling collisions preserves all distinct keys instead of overwriting unrelated entries. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "hashing-hash-fundamentals-03",
+    "lessonId": "hashing-hash-fundamentals",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for hashing and hash functions.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected constant-time lookup requires assumptions about hash distribution and bounded load factor. A bad collision pattern can cause linear lookup in simple chaining. Hashing a long string also costs time proportional to inspected key length."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Never use hash equality as key equality. Mutating fields used in a key\u2019s hash after insertion can make the entry unreachable through normal lookup. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

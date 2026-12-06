@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Strings">
+
+A representation of text as encoded units. Bytes, Unicode code points and grapheme clusters are different notions of character.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Java and JavaScript index UTF-16 code units; Python strings index code points; C++ string is a byte sequence. ASCII-only algorithms can share a simple one-unit-per-character contract across these implementations.
+
+## Properties and analysis
+
+Java and Python strings are immutable; JavaScript string values are immutable; C++ string supports mutation. Repeated immutable concatenation may copy growing prefixes, so builders or collected pieces can avoid quadratic copying.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Normalize and case-fold only according to an explicit text contract. Combining marks, surrogate pairs and locale-dependent case rules make naive indexing unsuitable for arbitrary displayed characters.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study String fundamentals and language behavior](/learn/strings/string-fundamentals)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

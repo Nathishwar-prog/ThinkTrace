@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Quicksort">
+
+Partition values around a pivot, then recursively sort the resulting regions. Partition schemes differ in their precise returned boundaries.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+State the partition invariant before coding. A three-way partition can separate less-than, equal-to and greater-than regions, which is useful for repeated keys. Random pivot selection reduces dependence on input ordering.
+
+## Properties and analysis
+
+Expected O(n log n) time with randomized pivots, but O(n²) worst case. Stack space can reach O(n) in a naive recursive implementation; processing the smaller side recursively can bound stack growth. Ordinary in-place quicksort is not stable.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Do not mix a Hoare partition boundary with Lomuto recursion bounds. All-equal and already sorted arrays are essential tests. Randomization improves expectation, not a universal worst-case guarantee.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Merge sort and an introduction to quicksort](/learn/sorting/divide-conquer-sort)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

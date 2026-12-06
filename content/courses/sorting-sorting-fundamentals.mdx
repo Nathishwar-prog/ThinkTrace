@@ -1,0 +1,86 @@
+## Understanding
+
+Sorting rearranges values according to a comparator. A stable sort preserves original order among equal keys. In-place usually means little additional storage, but conventions differ around recursion stack space; state the convention used. A comparator must satisfy consistent ordering rules for sorting to behave correctly.
+
+<LearningObjectives
+  items={[
+    "Explain sorting, stability, and in-place operations using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+Records (A,2),(B,1),(C,2) sorted stably by the numeric key become (B,1),(A,2),(C,2). A and C remain in original order. Sorting only the keys loses record identity, so stability must be checked with distinguishable equal-key records.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements.
+
+## Complexity
+
+General comparison sorting needs Omega(n log n) comparisons in the worst case for arbitrary distinct inputs. Specialized counting/radix methods use extra assumptions and are outside this comparison lower bound.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not use a comparator based on subtraction when subtraction can overflow. Stability and in-place behavior are independent properties.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements.",
+    "General comparison sorting needs Omega(n log n) comparisons in the worst case for arbitrary distinct inputs. Specialized counting/radix methods use extra assumptions and are outside this comparison lower bound.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Sort transactions by date while retaining input order for equal timestamps. Explain when stability matters for a second sorting pass.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Sorting rearranges values according to a comparator.",
+    "Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements.",
+    "General comparison sorting needs Omega(n log n) comparisons in the worst case for arbitrary distinct inputs. Specialized counting/radix methods use extra assumptions and are outside this comparison lower bound.",
+  ]}
+/>
+
+## Further reading
+
+- [Bubble and selection sort](/docs/sorting/bubble-selection)
+- [Insertion sort](/docs/sorting/insertion)

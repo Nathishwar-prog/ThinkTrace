@@ -1,0 +1,70 @@
+[
+  {
+    "id": "strings-string-fundamentals-01",
+    "lessonId": "strings-string-fundamentals",
+    "type": "numeric",
+    "prompt": "How many ASCII characters are in cat?",
+    "options": [],
+    "answer": 3,
+    "explanation": "The ASCII string cat has three units in all four introductory examples. The letter \u00e9 may be represented as one code point or as e plus a combining accent; visually similar strings need not have identical underlying sequences. These lessons use ASCII for executable frequency and palindrome examples unless explicitly stated otherwise.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "strings-string-fundamentals-02",
+    "lessonId": "strings-string-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains string fundamentals and language behavior?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "An indexing algorithm is correct only for its chosen unit. Restricting examples to ASCII makes one byte, code point and UTF-16 code unit agree, so the same logical trace transfers between languages. That restriction must not be silently removed."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "An indexing algorithm is correct only for its chosen unit. Restricting examples to ASCII makes one byte, code point and UTF-16 code unit agree, so the same logical trace transfers between languages. That restriction must not be silently removed. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "strings-string-fundamentals-03",
+    "lessonId": "strings-string-fundamentals",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for string fundamentals and language behavior.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Indexing and length costs depend on representation. Building a new immutable string can copy content. A sequence of repeated concatenations may require quadratic total copying in implementations without special optimization."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not assume Java String length counts displayed characters. C++ string mutation and Java/Python immutable strings have different semantics. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "basic-problem-solving-contracts-01",
+    "lessonId": "basic-problem-solving-contracts",
+    "type": "numeric",
+    "prompt": "What is the second-largest distinct value in [8,8,3,5]?",
+    "options": [],
+    "answer": 5,
+    "explanation": "Find the second-largest distinct value in [8,8,3,5]. Distinct values are [8,3,5], so the answer is 5, not 8. For [4,4], there is no second distinct value. An optional result is clearer than a magic number that could also be valid data.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "basic-problem-solving-contracts-02",
+    "lessonId": "basic-problem-solving-contracts",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains understanding statements and constraints?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "basic-problem-solving-contracts-03",
+    "lessonId": "basic-problem-solving-contracts",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for understanding statements and constraints.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Sorting gives O(n log n) comparison time; a careful two-candidate scan gives O(n) time and O(1) extra space. The choice follows from the distinctness contract."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not silently strengthen the contract by assuming positive values or nonempty input. Sentinel values such as -1 can collide with valid answers. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

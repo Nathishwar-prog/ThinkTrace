@@ -1,0 +1,105 @@
+## Understanding
+
+Choose one interval convention and keep every update consistent. Inclusive [low,high] uses low&lt;=high; half-open [low,high) commonly uses low&lt;high. A lower-bound search finds the first position whose value is at least a target, allowing insertion-position and duplicate-boundary tasks.
+
+<LearningObjectives
+  items={[
+    "Explain iterative boundaries and termination using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+Find lower_bound(2) in [1,2,2,4] with low=0, high=4. mid=2 contains 2, so high=2. mid=1 contains 2, so high=1. mid=0 contains 1, so low=1. The bounds meet at 1, the first qualifying position.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly.
+
+## Complexity
+
+Theta(log(n+1)) comparisons and O(1) auxiliary space. Midpoint low+(high-low)/2 avoids the overflow risk of low+high in bounded integer arithmetic, with appropriate integer division.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Using low=mid can stall when mid equals low. Finding an equal element does not prove it is the first occurrence. A lower bound equal to n means no qualifying element exists.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly.",
+    "Theta(log(n+1)) comparisons and O(1) auxiliary space. Midpoint low+(high-low)/2 avoids the overflow risk of low+high in bounded integer arithmetic, with appropriate integer division.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+SET low TO 0; SET high TO length
+WHILE low < high
+    SET mid TO low + FLOOR((high - low) / 2)
+    IF input[mid] < target: SET low TO mid + 1
+    ELSE: SET high TO mid
+RETURN low
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="lower-bound" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Derive upper_bound by changing the predicate. Use the difference between upper and lower bounds to count occurrences.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Choose one interval convention and keep every update consistent.",
+    "Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly.",
+    "Theta(log(n+1)) comparisons and O(1) auxiliary space. Midpoint low+(high-low)/2 avoids the overflow risk of low+high in bounded integer arithmetic, with appropriate integer division.",
+  ]}
+/>
+
+## Further reading
+
+- [Linear search](/docs/searching/linear)
+- [Binary search](/docs/searching/binary)

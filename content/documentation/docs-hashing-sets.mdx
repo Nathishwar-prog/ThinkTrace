@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Hash sets">
+
+A collection representing distinct-key membership. Repeated insertion of an equal key does not add another member.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Use a set for duplicate detection, deduplication and membership filtering. For [6,2,9,2], test membership before insertion: the final 2 is already present, proving a previous occurrence.
+
+## Properties and analysis
+
+Expected O(1) per membership/update, O(u) storage for u distinct keys, and expected O(n) for a full scan under hashing assumptions. A frequency map is required when multiplicity matters.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Set iteration order is not universally sorted or stable. If first-occurrence order is required, maintain an output list alongside membership or use a container with an explicit ordering guarantee.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Hash sets, collisions, and counting](/learn/hashing/hash-sets)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

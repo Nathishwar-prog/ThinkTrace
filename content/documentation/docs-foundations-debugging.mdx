@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Debugging and dry-run techniques">
+
+A dry run is a manual execution trace. Debugging locates a divergence between required and observed behavior, then corrects its cause.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Use columns for iteration, condition, current input, state before, state after and output. For positive counting over [-1,4,0,2], expected counts are 0,1,1,2. Record the zero row to distinguish >0 from >=0.
+
+## Properties and analysis
+
+Minimize a failing input while retaining the failure, write a regression test, identify the first invariant violation, change one cause and rerun related boundaries. Assertions are useful at stage boundaries.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+A trace only covers its chosen input. Pair it with general reasoning. Logging private data is not required to diagnose algorithmic state; use synthetic fixtures.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Pseudocode, dry runs, and debugging](/learn/basic-problem-solving/dry-runs)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

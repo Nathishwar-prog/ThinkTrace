@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Linear search">
+
+Sequentially inspect candidates until the required match is found or all are exhausted. No sorting precondition is required.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+For first-index lookup, scan i=0..n-1 and return i on equality; return -1 after the loop. Empty input returns -1. To return all indices, collect every match and do not stop early.
+
+## Properties and analysis
+
+Best-case Theta(1), worst-case Theta(n), O(1) auxiliary space for one returned index. Equality cost is part of the model: comparing long strings may not be constant-time.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Use it for small or unsorted inputs, one-off queries, or sequential-only access. Do not return absence after just one mismatch. A missing value forces checking all candidates in an unstructured sequence.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Linear search](/learn/searching/linear-search)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

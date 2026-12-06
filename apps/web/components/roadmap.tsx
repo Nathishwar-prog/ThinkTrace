@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Level, Module } from "@thinktrace/curriculum";
@@ -88,8 +89,8 @@ export function Roadmap({
         </Button>
       </div>
       <p className="muted" aria-live="polite">
-        {matches.length} of {modules.length} modules · Curriculum metadata only.
-        Lessons are planned.
+        {matches.length} of {modules.length} modules · Available courses and
+        planned curriculum.
       </p>
       {matches.length === 0 ? (
         <EmptyState title="No matching modules">
@@ -128,6 +129,12 @@ export function Roadmap({
                         </div>
                         <h3>{m.title}</h3>
                         <p>{m.description}</p>
+                        {!!m.lessonCount && (
+                          <p className="small-text">
+                            {m.completedLessons ?? 0}/{m.lessonCount} lessons
+                            completed · {m.estimatedMinutes} min
+                          </p>
+                        )}
                         <span className="small-text accent">
                           {label(m.difficulty)} · View details ↗
                         </span>
@@ -149,6 +156,16 @@ export function Roadmap({
         {selected && (
           <>
             <Badge>{label(selected.releaseStatus)}</Badge>
+            {selected.releaseStatus === "AVAILABLE" && (
+              <p>
+                <Link
+                  className="button primary"
+                  href={`/learn/${selected.slug}`}
+                >
+                  Start or resume learning →
+                </Link>
+              </p>
+            )}
             <p>{selected.description}</p>
             <h3>Recommended prerequisites</h3>
             {selected.prerequisites.length ? (
@@ -162,7 +179,8 @@ export function Roadmap({
             )}
             <p className="muted">
               These connections guide your learning; they do not lock topics.
-              Lessons will arrive in future content releases.
+              Available modules link to published lessons; planned topics remain
+              upcoming.
             </p>
           </>
         )}

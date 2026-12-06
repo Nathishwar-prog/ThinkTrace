@@ -1,0 +1,70 @@
+[
+  {
+    "id": "complexity-analysis-asymptotic-bounds-01",
+    "lessonId": "complexity-analysis-asymptotic-bounds",
+    "type": "numeric",
+    "prompt": "Evaluate 3n+7 at n=7.",
+    "options": [],
+    "answer": 28,
+    "explanation": "For T(n)=3n+7 and n at least 7, T(n) is at least 3n and at most 4n. Constants 3 and 4 sandwich it between linear functions, proving Theta(n). It is also O(n\u00b2), but that looser statement hides information.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "complexity-analysis-asymptotic-bounds-02",
+    "lessonId": "complexity-analysis-asymptotic-bounds",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains big o, big omega, and big theta?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "For all n beyond a fixed threshold, the chosen constant multiples bound the function. Ignoring finitely many small inputs is built into the asymptotic definition; it does not excuse incorrect program behavior on them. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "complexity-analysis-asymptotic-bounds-03",
+    "lessonId": "complexity-analysis-asymptotic-bounds",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for big o, big omega, and big theta.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Dominant terms determine polynomial growth: 2n\u00b2+100n+8 is Theta(n\u00b2). Logarithm bases differ by a constant factor. Expected and amortized bounds answer different questions from worst-case bounds."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not equate Omega with best case. Do not drop a variable factor: O(nk) becomes O(n) only if k is bounded independently of n. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

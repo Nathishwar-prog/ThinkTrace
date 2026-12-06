@@ -17,6 +17,7 @@ export default async function Layout({
             <Link href="/admin">Overview</Link>
             <Link href="/admin/users">Users</Link>
             <Link href="/admin/curriculum">Curriculum</Link>
+            <Link href="/admin/content">Content</Link>
             <Link href="/dashboard">Workspace</Link>
           </nav>
         </div>

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "strings-string-patterns-01",
+    "lessonId": "strings-string-patterns",
+    "type": "numeric",
+    "prompt": "What is the longest duplicate-free substring length in abcabcbb?",
+    "options": [],
+    "answer": 3,
+    "explanation": "For abcabcbb, find the longest substring without repeated ASCII characters. Extend abc to length 3. Reading the next a forces the left boundary past the earlier a, leaving bca. Continue updating the last seen positions; the maximum remains 3. A subsequence can skip characters, but a substring cannot.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "strings-string-patterns-02",
+    "lessonId": "strings-string-patterns",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains string problem-solving techniques?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "strings-string-patterns-03",
+    "lessonId": "strings-string-patterns",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for string problem-solving techniques.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected O(n) time with a map of last positions, since each character is processed once. Space is O(min(n,alphabet size)). A fixed ASCII table can replace hashing."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Setting left to lastSeen+1 without taking the maximum can move left backward for abba. Do not call a noncontiguous selection a substring. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "strings-string-patterns-04",
+    "lessonId": "strings-string-patterns",
+    "type": "pattern",
+    "prompt": "Which pattern directly fits the longest contiguous ASCII substring without repeated characters?",
+    "options": [
+      {
+        "id": "window",
+        "text": "Variable window with frequency or last-position state"
+      },
+      {
+        "id": "sort",
+        "text": "Sort all characters and scan"
+      },
+      {
+        "id": "reverse",
+        "text": "Reverse the string"
+      }
+    ],
+    "answer": "window",
+    "explanation": "The answer must preserve original contiguous positions. A window can maintain uniqueness while moving its boundaries; sorting destroys that information.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

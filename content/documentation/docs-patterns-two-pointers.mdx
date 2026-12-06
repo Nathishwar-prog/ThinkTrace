@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Two pointers">
+
+Coordinate two positions to maintain a useful invariant while reducing repeated work.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Opposite endpoints support reversal and sorted pair sum. Read/write indices support stable compaction. Two input cursors support merging sorted streams. Each pattern has a different justification for advancing a pointer.
+
+## Properties and analysis
+
+O(n) or O(n+m) time follows when total pointer movement is bounded linearly and each transition is constant work. Additional output storage may still be linear. Two variables alone do not prove a linear algorithm.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Sorted pair-sum elimination is invalid without sortedness. Read/write compaction must not overwrite unread input. State mutation and original-index requirements before selecting a pattern.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Two-pointer pattern recognition](/learn/two-pointers/pointer-selection)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

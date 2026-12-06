@@ -1,0 +1,28 @@
+{
+  "id": "arrays-array-fundamentals",
+  "slug": "array-fundamentals",
+  "moduleId": "module-7",
+  "title": "Array fundamentals, indexing, and representation",
+  "description": "An array-like sequence maps integer indices to ordered values.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["arrays", "array-fundamentals"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain array fundamentals, indexing, and representation using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "arrays-array-fundamentals-01",
+    "arrays-array-fundamentals-02",
+    "arrays-array-fundamentals-03"
+  ],
+  "documentation": ["arrays/overview", "arrays/dynamic"],
+  "examples": []
+}

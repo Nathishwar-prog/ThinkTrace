@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Insertion sort">
+
+Maintain a sorted prefix and insert each next key into its proper location by shifting larger prefix values.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Save key, set j=i-1, shift while j>=0 and a[j]>key, then write key at j+1. Strict comparison keeps equal records in original order. Check the boundary before indexing.
+
+## Properties and analysis
+
+Theta(n) best-case, Theta(n²) worst-case, O(n+I) work in terms of inversions, and O(1) auxiliary space. Stable and useful for small or nearly sorted inputs.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Do not overwrite the unsaved key. C++ unsigned index underflow requires careful loop design. Being adaptive to nearly sorted data does not make the worst-case quadratic bound disappear.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Insertion sort and nearly sorted input](/learn/sorting/insertion-sort)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

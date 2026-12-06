@@ -1,0 +1,70 @@
+[
+  {
+    "id": "hashing-hash-maps-01",
+    "lessonId": "hashing-hash-maps",
+    "type": "numeric",
+    "prompt": "How many distinct keys remain after counting red, blue, red?",
+    "options": [],
+    "answer": 2,
+    "explanation": "Process votes [red,blue,red]. Start with an empty map. red becomes 1, blue becomes 1, then red becomes 2. The map has two keys and three total votes. Using count.get(key,0)+1 conceptually handles absence, with language-specific APIs implementing that rule.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "hashing-hash-maps-02",
+    "lessonId": "hashing-hash-maps",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains hash maps and key-value storage?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After processing i votes, each map entry equals that color\u2019s count in the prefix, and the sum of counts is i. Updating only the current color increments exactly one occurrence."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After processing i votes, each map entry equals that color\u2019s count in the prefix, and the sum of counts is i. Updating only the current color increments exactly one occurrence. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "hashing-hash-maps-03",
+    "lessonId": "hashing-hash-maps",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for hash maps and key-value storage.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected O(n) total table operations and O(u) stored entries for u distinct keys. Worst-case behavior and the cost of hashing nonconstant-size keys must be stated separately."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Checking a value\u2019s truthiness is not always a safe absence test. JavaScript Map differs from a plain object; prototype names should not become accidental keys. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

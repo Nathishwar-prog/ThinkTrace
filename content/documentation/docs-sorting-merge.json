@@ -1,0 +1,14 @@
+{
+  "id": "docs-sorting-merge",
+  "slug": "sorting/merge",
+  "title": "Merge sort",
+  "description": "Recursively sort smaller halves and combine them through a linear merge of sorted sequences.",
+  "category": "sorting",
+  "order": 19,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["sorting-divide-conquer-sort"],
+  "tags": ["sorting", "merge", "merge sort"]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "strings-string-fundamentals",
+  "slug": "string-fundamentals",
+  "moduleId": "module-8",
+  "title": "String fundamentals and language behavior",
+  "description": "A string represents text, but an index can refer to different units.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["strings", "string-fundamentals"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain string fundamentals and language behavior using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "strings-string-fundamentals-01",
+    "strings-string-fundamentals-02",
+    "strings-string-fundamentals-03"
+  ],
+  "documentation": ["strings/overview"],
+  "examples": []
+}

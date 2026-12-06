@@ -1,0 +1,28 @@
+{
+  "id": "searching-search-selection",
+  "slug": "search-selection",
+  "moduleId": "module-13",
+  "title": "Selecting search algorithms and avoiding errors",
+  "description": "Select search by workload and structure.",
+  "order": 4,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["searching", "search-selection"],
+  "prerequisites": ["searching-binary-boundaries"],
+  "objectives": [
+    "Explain selecting search algorithms and avoiding errors using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "searching-search-selection-01",
+    "searching-search-selection-02",
+    "searching-search-selection-03"
+  ],
+  "documentation": ["searching/linear", "searching/binary"],
+  "examples": []
+}

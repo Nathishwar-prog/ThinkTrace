@@ -1,0 +1,28 @@
+{
+  "id": "computational-thinking-thinking",
+  "slug": "thinking",
+  "moduleId": "module-1",
+  "title": "Introduction to computational thinking",
+  "description": "Computational thinking turns an informal goal into a precise, repeatable procedure.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["computational-thinking", "thinking"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain introduction to computational thinking using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "computational-thinking-thinking-01",
+    "computational-thinking-thinking-02",
+    "computational-thinking-thinking-03"
+  ],
+  "documentation": ["foundations/computational-thinking"],
+  "examples": []
+}

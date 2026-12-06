@@ -1,0 +1,28 @@
+{
+  "id": "two-pointers-read-write",
+  "slug": "read-write",
+  "moduleId": "module-15",
+  "title": "Same-direction and read/write pointers",
+  "description": "A read pointer examines input while a write pointer marks the end of a compacted output prefix.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["two-pointers", "read-write"],
+  "prerequisites": ["two-pointers-opposite-pointers"],
+  "objectives": [
+    "Explain same-direction and read/write pointers using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "two-pointers-read-write-01",
+    "two-pointers-read-write-02",
+    "two-pointers-read-write-03"
+  ],
+  "documentation": ["patterns/two-pointers"],
+  "examples": ["compact"]
+}

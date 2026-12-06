@@ -5,6 +5,8 @@ const config = [
   {
     ignores: [
       "**/.next/**",
+      "apps/web/generated/**",
+      "content/examples/**",
       "**/node_modules/**",
       "**/.turbo/**",
       "**/next-env.d.ts",

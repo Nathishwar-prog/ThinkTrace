@@ -1,0 +1,70 @@
+[
+  {
+    "id": "searching-linear-search-01",
+    "lessonId": "searching-linear-search",
+    "type": "numeric",
+    "prompt": "At which first index does 3 occur in [8,3,5,3]?",
+    "options": [],
+    "answer": 1,
+    "explanation": "Search [8,3,5,3] for 3. Index 0 fails, index 1 matches, so return 1. Searching for 7 examines all four entries and returns -1 under this index-returning contract. Here -1 is unambiguous because valid indices are nonnegative.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "searching-linear-search-02",
+    "lessonId": "searching-linear-search",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains linear search?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before index i, no earlier position matches. A match at i is therefore the first. If i reaches n, every valid position has been excluded. Incrementing i ensures termination even when the target is absent."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before index i, no earlier position matches. A match at i is therefore the first. If i reaches n, every valid position has been excluded. Incrementing i ensures termination even when the target is absent. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "searching-linear-search-03",
+    "lessonId": "searching-linear-search",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for linear search.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Best-case Theta(1), worst-case Theta(n), O(1) auxiliary space. On unsorted data with arbitrary values, an absent-target search must inspect every element in the comparison model."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Returning after the first failed comparison skips later candidates. An empty input should return absence without reading element 0. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

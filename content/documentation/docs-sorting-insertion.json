@@ -1,0 +1,14 @@
+{
+  "id": "docs-sorting-insertion",
+  "slug": "sorting/insertion",
+  "title": "Insertion sort",
+  "description": "Maintain a sorted prefix and insert each next key into its proper location by shifting larger prefix values.",
+  "category": "sorting",
+  "order": 18,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["sorting-insertion-sort"],
+  "tags": ["sorting", "insertion", "insertion sort"]
+}

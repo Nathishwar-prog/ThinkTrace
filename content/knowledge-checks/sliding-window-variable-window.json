@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sliding-window-variable-window-01",
+    "lessonId": "sliding-window-variable-window",
+    "type": "numeric",
+    "prompt": "What is the minimum valid subarray length for target 7 in [2,3,1,2,4,3]?",
+    "options": [],
+    "answer": 2,
+    "explanation": "With [2,3,1,2,4,3] and target 7, grow until the sum reaches 8 at right=3, record length 4, then shrink. Later [4,3] reaches 7 with length 2, the best result. A positive target and strictly positive elements make every shrink safe for seeking a shorter valid window.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sliding-window-variable-window-02",
+    "lessonId": "sliding-window-variable-window",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains variable-size sliding windows?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "For each right endpoint, shrink while the sum is sufficient, recording candidates. Removing positive values eventually makes the window insufficient; no further shrink can restore it. Each left position is discarded only after its useful candidate has been considered."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "For each right endpoint, shrink while the sum is sufficient, recording candidates. Removing positive values eventually makes the window insufficient; no further shrink can restore it. Each left position is discarded only after its useful candidate has been considered. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sliding-window-variable-window-03",
+    "lessonId": "sliding-window-variable-window",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for variable-size sliding windows.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "O(n) time because each element enters once and leaves at most once, despite a nested while loop. O(1) auxiliary space for sums; a distinct-character window requires frequency storage."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "With negative values, removing a left element can increase the sum and growing can decrease it. The same greedy proof fails; use a different method with an appropriate proof. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

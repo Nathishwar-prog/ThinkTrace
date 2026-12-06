@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0 — Course and Documentation Engine
+
+- Publish 44 lessons and 22 reference articles across eleven modules, with 139 interactive checks and 80 verified programs in four languages.
+- Add validated build-time MDX, content revisions, idempotent synchronization and published-content search.
+- Add responsive lesson workspaces, educational components, server-validated progress, bookmarks, personal notes and a protected content overview.
+- Integrate real learning state into the dashboard and roadmap while preserving the Phase 1 foundation.
+- Add content authoring documentation, release evidence and expanded unit, integration and browser coverage.
+
+See [the Phase 2 report](docs/PHASE_02_REPORT.md) for verification results and boundaries.
+
 ## v0.1.1 — Phase 1 verification patch
 
 - Await sidebar preference persistence before the browser test reloads, fixing a CI timing race.

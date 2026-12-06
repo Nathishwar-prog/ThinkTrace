@@ -1,0 +1,28 @@
+{
+  "id": "searching-linear-search",
+  "slug": "linear-search",
+  "moduleId": "module-13",
+  "title": "Linear search",
+  "description": "Linear search checks candidates in order until a match is found or the sequence ends.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["searching", "linear-search"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain linear search using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "searching-linear-search-01",
+    "searching-linear-search-02",
+    "searching-linear-search-03"
+  ],
+  "documentation": ["searching/linear", "searching/binary"],
+  "examples": ["linear-search"]
+}

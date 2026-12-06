@@ -1,0 +1,28 @@
+{
+  "id": "sorting-sorting-fundamentals",
+  "slug": "sorting-fundamentals",
+  "moduleId": "module-14",
+  "title": "Sorting, stability, and in-place operations",
+  "description": "Sorting rearranges values according to a comparator.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sorting", "sorting-fundamentals"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain sorting, stability, and in-place operations using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "sorting-sorting-fundamentals-01",
+    "sorting-sorting-fundamentals-02",
+    "sorting-sorting-fundamentals-03"
+  ],
+  "documentation": ["sorting/bubble-selection", "sorting/insertion"],
+  "examples": []
+}

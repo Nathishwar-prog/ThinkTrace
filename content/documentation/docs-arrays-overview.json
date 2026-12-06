@@ -1,0 +1,14 @@
+{
+  "id": "docs-arrays-overview",
+  "slug": "arrays/overview",
+  "title": "Arrays",
+  "description": "An indexed sequence with a fixed logical ordering. Valid zero-based indices are 0 through n-1.",
+  "category": "data-structures",
+  "order": 9,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["arrays-array-fundamentals"],
+  "tags": ["data-structures", "overview", "arrays"]
+}

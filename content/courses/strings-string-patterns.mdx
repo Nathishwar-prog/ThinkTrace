@@ -1,0 +1,104 @@
+## Understanding
+
+Select a string technique from the relationship required: equal counts suggest a frequency map, mirrored positions suggest two pointers, and a contiguous segment with a maintained condition suggests a window. The chosen character model controls both correctness and implementation details.
+
+<LearningObjectives
+  items={[
+    "Explain string problem-solving techniques using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For abcabcbb, find the longest substring without repeated ASCII characters. Extend abc to length 3. Reading the next a forces the left boundary past the earlier a, leaving bca. Continue updating the last seen positions; the maximum remains 3. A subsequence can skip characters, but a substring cannot.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer.
+
+## Complexity
+
+Expected O(n) time with a map of last positions, since each character is processed once. Space is O(min(n,alphabet size)). A fixed ASCII table can replace hashing.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Setting left to lastSeen+1 without taking the maximum can move left backward for abba. Do not call a noncontiguous selection a substring.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer.",
+    "Expected O(n) time with a map of last positions, since each character is processed once. Space is O(min(n,alphabet size)). A fixed ASCII table can replace hashing.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+SET left TO 0; SET best TO 0; SET lastSeen TO empty map
+FOR EACH position right AND character c
+    SET left TO MAX(left, one past lastSeen[c], or 0 if absent)
+    SET best TO MAX(best, right - left + 1)
+    SET lastSeen[c] TO right
+RETURN best
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="unique-substring" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Trace abba and then pwwkew. Explain which repeated character forces each boundary change and why the best lengths differ.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Select a string technique from the relationship required: equal counts suggest a frequency map, mirrored positions suggest two pointers, and a contiguous segment with a maintained condition suggests a window.",
+    "Maintain a window with no duplicate characters. When a repeated character arrives at position r, move left to at least one past its previous occurrence, never backward. The resulting window is the longest valid one ending at r. Taking the maximum over endings finds the answer.",
+    "Expected O(n) time with a map of last positions, since each character is processed once. Space is O(min(n,alphabet size)). A fixed ASCII table can replace hashing.",
+  ]}
+/>
+
+## Further reading
+
+- [Strings](/docs/strings/overview)

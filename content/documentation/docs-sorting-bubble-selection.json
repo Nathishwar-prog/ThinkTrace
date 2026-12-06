@@ -1,0 +1,14 @@
+{
+  "id": "docs-sorting-bubble-selection",
+  "slug": "sorting/bubble-selection",
+  "title": "Bubble and selection sort",
+  "description": "Two elementary in-place comparison sorts: adjacent inversion exchange and repeated minimum selection.",
+  "category": "sorting",
+  "order": 17,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["sorting-elementary-sorts"],
+  "tags": ["sorting", "bubble-selection", "bubble and selection sort"]
+}

@@ -1,3 +1,9 @@
+import { learningSnapshot } from "@/lib/server/learning";
+import {
+  publishedLessons,
+  availableModules,
+  moduleLessons,
+} from "@/lib/server/content";
 import Link from "next/link";
 import { getMyData, getCurriculum } from "@/lib/server/services";
 import { requireCompletedOnboarding } from "@/lib/server/auth";
@@ -6,6 +12,7 @@ import { Card, PageHeader, Badge } from "@thinktrace/ui";
 export default async function Dashboard() {
   const { profile } = await requireCompletedOnboarding();
   const [data, curriculum] = await Promise.all([getMyData(), getCurriculum()]);
+  const learning = await learningSnapshot();
   return (
     <>
       <PageHeader
@@ -15,7 +22,27 @@ export default async function Dashboard() {
       />
       <div className="stat-grid">
         {[
-          ["Lessons completed", "0", "Lessons arrive in Phase 2"],
+          [
+            "Lessons completed",
+            String(learning.completed.length),
+            `${publishedLessons.length} published lessons available`,
+          ],
+          [
+            "Modules completed",
+            String(
+              availableModules.filter((m) =>
+                moduleLessons(m.id).every((l) =>
+                  learning.completed.includes(l.meta.id),
+                ),
+              ).length,
+            ),
+            "Published curriculum",
+          ],
+          [
+            "Bookmarks",
+            String(learning.saved.length),
+            "Saved lessons and references",
+          ],
           ["Problems solved", "0", "Practice arrives in Phase 4"],
           ["Current mastery", "Not available", "Mastery arrives in Phase 7"],
           ["Revision tasks", "Not available", "Revision arrives in Phase 7"],
@@ -33,15 +60,20 @@ export default async function Dashboard() {
         <div className="stack">
           <Card>
             <p className="eyebrow">YOUR NEXT STEP</p>
-            <h2>See how the ideas connect.</h2>
+            <h2>
+              {learning.recommended?.meta.title ?? "Explore your next topic"}
+            </h2>
             <p>
               Explore the curriculum, follow the prerequisites, and find a
               starting point. Your plan suggests Level{" "}
               {recommendedLevel(profile.experienceLevel)} based on your
               experience.
             </p>
-            <Link className="button primary" href="/roadmap">
-              View roadmap →
+            <Link
+              className="button primary"
+              href={learning.recommended?.path ?? "/roadmap"}
+            >
+              Continue learning →
             </Link>
           </Card>
           <Card>
@@ -68,10 +100,8 @@ export default async function Dashboard() {
             </dl>
           </Card>
           <Card>
-            <h2>Account activity</h2>
-            <p className="small-text">
-              Real account activity, separate from academic progress.
-            </p>
+            <h2>Recent activity</h2>
+            <p className="small-text">Saved account and learning events.</p>
             <ul className="activity-list">
               {data.events.map((e) => (
                 <li key={e.id}>
@@ -104,7 +134,10 @@ export default async function Dashboard() {
                   {curriculum.modules.filter((m) => m.levelId === l.id).length}{" "}
                   modules
                   <br />
-                  Planned
+                  {
+                    availableModules.filter((m) => m.levelId === l.id).length
+                  }{" "}
+                  available
                 </span>
               </Link>
             ))}
@@ -113,11 +146,11 @@ export default async function Dashboard() {
             <Badge>Upcoming</Badge>
             <h2 style={{ marginTop: 15 }}>Tools for deeper understanding</h2>
             <p>
-              Interactive lessons, algorithm labs, a coding workspace, guided
-              problem-solving and AI mentoring are on the roadmap.
+              Algorithm labs, a coding workspace, guided problem-solving and AI
+              mentoring are on the roadmap.
             </p>
             <Link href="/learn" className="text-link">
-              What’s coming next →
+              Browse courses →
             </Link>
           </Card>
         </div>

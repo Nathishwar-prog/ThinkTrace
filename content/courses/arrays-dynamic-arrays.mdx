@@ -1,0 +1,86 @@
+## Understanding
+
+A dynamic array distinguishes logical length from allocated capacity. Insertion within the sequence shifts a suffix; deletion closes the gap. Appending may fit existing capacity or trigger allocation and copying. Geometric capacity growth spreads occasional expensive copies across many cheap appends, producing an amortized bound.
+
+<LearningObjectives
+  items={[
+    "Explain insertion, deletion, and dynamic arrays using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+Insert 9 at index 1 into [2,4,6] with spare capacity. Shift 6 from index 2 to 3, then 4 from 1 to 2, and write 9 at 1. Result: [2,9,4,6]. Moving from right to left avoids overwriting values that still need to move.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation.
+
+## Complexity
+
+Insertion or deletion at index i shifts O(n-i) elements. Append is amortized O(1) under geometric growth, but an individual resize costs O(n). Capacity storage is O(n); a resize can temporarily require another allocation.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Amortized does not mean every append is constant time or that inputs are random. C++ vector reallocation can invalidate references and iterators.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation.",
+    "Insertion or deletion at index i shifts O(n-i) elements. Append is amortized O(1) under geometric growth, but an individual resize costs O(n). Capacity storage is O(n); a resize can temporarily require another allocation.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Trace deleting index 1 from [2,9,4,6]. Explain why deletion shifts left-to-right and why repeated front deletion can be quadratic.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A dynamic array distinguishes logical length from allocated capacity.",
+    "Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation.",
+    "Insertion or deletion at index i shifts O(n-i) elements. Append is amortized O(1) under geometric growth, but an individual resize costs O(n). Capacity storage is O(n); a resize can temporarily require another allocation.",
+  ]}
+/>
+
+## Further reading
+
+- [Arrays](/docs/arrays/overview)
+- [Dynamic arrays](/docs/arrays/dynamic)

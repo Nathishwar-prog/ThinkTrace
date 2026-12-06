@@ -1,0 +1,70 @@
+[
+  {
+    "id": "programming-essentials-functions-01",
+    "lessonId": "programming-essentials-functions",
+    "type": "numeric",
+    "prompt": "What maximum should be returned for [-8,-2]?",
+    "options": [],
+    "answer": -2,
+    "explanation": "A function maximum([3,8,5]) returns 8 without changing the input. Initialize best to the first element and scan the rest. The empty-list contract must be explicit: reject it or return an optional result. Initializing best to 0 would fail on [-8,-2].",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "programming-essentials-functions-02",
+    "lessonId": "programming-essentials-functions",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains functions, parameters, and return values?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "programming-essentials-functions-03",
+    "lessonId": "programming-essentials-functions",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for functions, parameters, and return values.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "A scan takes Theta(n) time and O(1) auxiliary space if it does not copy the input. Passing a C++ vector by value would add a linear copy; a const reference avoids it."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not assume rebinding a parameter changes a caller\u2019s binding. Document in-place mutation, and avoid hidden global accumulators that survive between calls. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

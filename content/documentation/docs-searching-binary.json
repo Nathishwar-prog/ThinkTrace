@@ -1,0 +1,14 @@
+{
+  "id": "docs-searching-binary",
+  "slug": "searching/binary",
+  "title": "Binary search",
+  "description": "Search an ordered domain by repeatedly discarding a region proven unable to contain the answer.",
+  "category": "searching",
+  "order": 16,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["searching-binary-boundaries"],
+  "tags": ["searching", "binary", "binary search"]
+}

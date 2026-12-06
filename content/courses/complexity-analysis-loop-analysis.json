@@ -1,0 +1,28 @@
+{
+  "id": "complexity-analysis-loop-analysis",
+  "slug": "loop-analysis",
+  "moduleId": "module-4",
+  "title": "Analyzing loops and logarithmic growth",
+  "description": "Analyze each loop\u2019s changing state.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["complexity-analysis", "loop-analysis"],
+  "prerequisites": ["complexity-analysis-asymptotic-bounds"],
+  "objectives": [
+    "Explain analyzing loops and logarithmic growth using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "complexity-analysis-loop-analysis-01",
+    "complexity-analysis-loop-analysis-02",
+    "complexity-analysis-loop-analysis-03"
+  ],
+  "documentation": ["complexity/big-o", "complexity/omega-theta"],
+  "examples": []
+}

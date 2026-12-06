@@ -1,0 +1,28 @@
+{
+  "id": "sliding-window-window-limitations",
+  "slug": "window-limitations",
+  "moduleId": "module-16",
+  "title": "Window patterns and limitations",
+  "description": "Choose fixed windows when length is prescribed; choose variable windows when validity supports a monotone boundary movement or a maintainable frequency condition.",
+  "order": 4,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sliding-window", "window-limitations"],
+  "prerequisites": ["sliding-window-variable-window"],
+  "objectives": [
+    "Explain window patterns and limitations using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "sliding-window-window-limitations-01",
+    "sliding-window-window-limitations-02",
+    "sliding-window-window-limitations-03"
+  ],
+  "documentation": ["patterns/sliding-window"],
+  "examples": []
+}

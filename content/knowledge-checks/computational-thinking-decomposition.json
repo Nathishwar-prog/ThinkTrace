@@ -1,0 +1,70 @@
+[
+  {
+    "id": "computational-thinking-decomposition-01",
+    "lessonId": "computational-thinking-decomposition",
+    "type": "numeric",
+    "prompt": "What is the subtotal for quantities [2,1] and prices [4,7]?",
+    "options": [],
+    "answer": 15,
+    "explanation": "An order contains quantities [2,1] and unit prices [4,7]. Parse two item records, reject negative quantities, compute line totals [8,7], and sum to 15. Tax is deliberately outside this contract. Keeping customer hair color would add data without helping calculate the subtotal.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "computational-thinking-decomposition-02",
+    "lessonId": "computational-thinking-decomposition",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains problem decomposition and abstraction?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "computational-thinking-decomposition-03",
+    "lessonId": "computational-thinking-decomposition",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for problem decomposition and abstraction.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "For n order lines, validation and summation take Theta(n) time. A streaming implementation retains one line and a subtotal, using O(1) auxiliary space; collecting all line totals uses O(n)."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Separating code into functions does not guarantee good decomposition. Two functions that depend on each other\u2019s hidden state still create a fragile boundary. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

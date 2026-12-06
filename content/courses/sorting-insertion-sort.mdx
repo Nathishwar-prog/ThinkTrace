@@ -1,0 +1,106 @@
+## Understanding
+
+Insertion sort maintains a sorted prefix and inserts the next key into it. Shift larger prefix elements right, then place the saved key in the gap. Keeping the key in a temporary variable is essential because shifting overwrites its old location. The work adapts to the number of inversions.
+
+<LearningObjectives
+  items={[
+    "Explain insertion sort and nearly sorted input using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For [2,5,3,1], the prefix [2,5] is sorted. Save key=3, shift 5 right, and write 3 to obtain [2,3,5,1]. For key=1, shift 5,3,2 and write 1 at the front. The result is [1,2,3,5].
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one.
+
+## Complexity
+
+Best-case Theta(n) comparisons on sorted input, worst-case Theta(n²) on reverse order, and O(1) auxiliary space. Work is O(n+I), where I is the inversion count, for the standard implementation.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Shift only values strictly larger than the key to retain stability. Check j>=0 before reading a[j], particularly in languages with unsigned indices.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one.",
+    "Best-case Theta(n) comparisons on sorted input, worst-case Theta(n\u00b2) on reverse order, and O(1) auxiliary space. Work is O(n+I), where I is the inversion count, for the standard implementation.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+FOR i FROM 1 THROUGH length - 1
+    SAVE input[i] AS key
+    SET j TO i - 1
+    WHILE j >= 0 AND input[j] > key
+        SET input[j+1] TO input[j]
+        DECREMENT j
+    SET input[j+1] TO key
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="insertion-sort" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Trace insertion sort on [1,2,4,3,5]. Compare its shifts with reverse-sorted input of the same length.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Insertion sort maintains a sorted prefix and inserts the next key into it.",
+    "Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one.",
+    "Best-case Theta(n) comparisons on sorted input, worst-case Theta(n\u00b2) on reverse order, and O(1) auxiliary space. Work is O(n+I), where I is the inversion count, for the standard implementation.",
+  ]}
+/>
+
+## Further reading
+
+- [Bubble and selection sort](/docs/sorting/bubble-selection)
+- [Insertion sort](/docs/sorting/insertion)

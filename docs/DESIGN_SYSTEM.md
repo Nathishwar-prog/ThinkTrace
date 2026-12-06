@@ -11,3 +11,7 @@ Buttons include hover/press/focus/disabled states. Forms prevent duplicate submi
 Motion handles onboarding and binary-search transitions. CSS handles short sidebar, button and progress transitions. System reduced motion and saved reduced-motion preferences suppress animation. The demo pauses advancement when offscreen. A play action is always explicit, never autoplay on initial load.
 
 See `docs/artifacts` for desktop/mobile, light/dark and authenticated screenshots. Automated axe checks supplement, but do not replace, keyboard review or a professional accessibility audit.
+
+## Phase 2 extension
+
+Phase 2 adds a responsive reading workspace, semantic educational panels, line-numbered dual-theme code, quiz feedback, accessible deterministic diagrams, focus mode and reading navigation. Wide layouts use three columns; narrower screens expose navigation sheets. Lesson prose has a bounded reading width and code scrolls within its panel.

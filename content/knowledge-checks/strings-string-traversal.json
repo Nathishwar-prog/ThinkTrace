@@ -1,0 +1,70 @@
+[
+  {
+    "id": "strings-string-traversal-01",
+    "lessonId": "strings-string-traversal",
+    "type": "numeric",
+    "prompt": "How many vowels are in lowercase ASCII banana?",
+    "options": [],
+    "answer": 3,
+    "explanation": "Filter vowels from the lowercase ASCII word banana. Read b and keep nothing, read a and append a, read n and keep a, read a and append a, then n and a. The result is aaa. Defining the vowel set explicitly avoids treating arbitrary Unicode letters as equivalent.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "strings-string-traversal-02",
+    "lessonId": "strings-string-traversal",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains traversal and string manipulation?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After each prefix, the output contains exactly its vowel characters in original order. Appending only a qualifying current character preserves both membership and ordering. Every input character is visited once."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After each prefix, the output contains exactly its vowel characters in original order. Appending only a qualifying current character preserves both membership and ordering. Every input character is visited once. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "strings-string-traversal-03",
+    "lessonId": "strings-string-traversal",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for traversal and string manipulation.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "A traversal is O(n). Collecting characters and joining once takes O(n) time and O(k) output space. Repeatedly copying a growing immutable output can take O(n\u00b2) total work."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not reverse UTF-16 code units and assume every resulting sequence is valid text. Avoid changing collection size while iterating with stale indices. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "id": "computational-thinking-logical-steps",
+  "slug": "logical-steps",
+  "moduleId": "module-1",
+  "title": "Transforming problems into logical steps",
+  "description": "An algorithm needs a starting state, an unambiguous transition and a stopping rule.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["computational-thinking", "logical-steps"],
+  "prerequisites": ["computational-thinking-recognition"],
+  "objectives": [
+    "Explain transforming problems into logical steps using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "computational-thinking-logical-steps-01",
+    "computational-thinking-logical-steps-02",
+    "computational-thinking-logical-steps-03"
+  ],
+  "documentation": ["foundations/computational-thinking"],
+  "examples": ["sum"]
+}

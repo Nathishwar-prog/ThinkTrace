@@ -1,0 +1,28 @@
+{
+  "id": "sliding-window-fixed-window",
+  "slug": "fixed-window",
+  "moduleId": "module-16",
+  "title": "Fixed-size sliding windows",
+  "description": "For a fixed window sum, reuse overlap: subtract the outgoing value and add the incoming value.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sliding-window", "fixed-window"],
+  "prerequisites": ["sliding-window-window-intro"],
+  "objectives": [
+    "Explain fixed-size sliding windows using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "sliding-window-fixed-window-01",
+    "sliding-window-fixed-window-02",
+    "sliding-window-fixed-window-03"
+  ],
+  "documentation": ["patterns/sliding-window"],
+  "examples": ["fixed-window"]
+}

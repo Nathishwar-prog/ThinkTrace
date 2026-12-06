@@ -1,0 +1,14 @@
+{
+  "id": "docs-complexity-omega-theta",
+  "slug": "complexity/omega-theta",
+  "title": "Big Omega and Big Theta",
+  "description": "Omega is an asymptotic lower bound; Theta is a simultaneous upper and lower bound by constant multiples. These notations describe functions, not best/worst labels.",
+  "category": "complexity",
+  "order": 6,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["complexity-analysis-asymptotic-bounds"],
+  "tags": ["complexity", "omega-theta", "big omega and big theta"]
+}

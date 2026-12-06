@@ -1,0 +1,91 @@
+[
+  {
+    "id": "searching-binary-search-01",
+    "lessonId": "searching-binary-search",
+    "type": "numeric",
+    "prompt": "What index contains 16 in [2,5,8,12,16,23,38]?",
+    "options": [],
+    "answer": 4,
+    "explanation": "Search [2,5,8,12,16,23,38] for 16 with inclusive bounds. mid=3 gives 12, so keep indices 4..6. mid=5 gives 23, so keep 4..4. mid=4 matches 16. Three comparisons locate index 4.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "searching-binary-search-02",
+    "lessonId": "searching-binary-search",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains binary search fundamentals?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "If a[mid] is smaller than the target, every index at or below mid is too small by sortedness. The symmetric argument removes the upper half when a[mid] is too large. The target, if present, remains inside the retained interval."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "If a[mid] is smaller than the target, every index at or below mid is too small by sortedness. The symmetric argument removes the upper half when a[mid] is too large. The target, if present, remains inside the retained interval. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "searching-binary-search-03",
+    "lessonId": "searching-binary-search",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for binary search fundamentals.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "O(log n) worst-case comparisons and O(1) auxiliary space for iterative random-access search. Sorting an unsorted input first costs additional work and can change original indices."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not silently binary-search unsorted input. A linked list does not provide constant-time midpoint access merely because its values are sorted. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "searching-binary-search-04",
+    "lessonId": "searching-binary-search",
+    "type": "true-false",
+    "prompt": "Can ordinary binary search safely discard half of an arbitrary unsorted array?",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "answer": "false",
+    "explanation": "Sorted order is what connects the midpoint comparison to other values. Without it, the discarded region may contain the target.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

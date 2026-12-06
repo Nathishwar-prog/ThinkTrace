@@ -119,4 +119,4 @@ Evidence: README, persistent agent instructions, product/architecture/design/dat
 
 ## Verification boundaries
 
-External Neon/Vercel/production SMTP deployment, Docker execution in this environment, non-Chromium browsers and production performance measurement are not claimed. See the final report for these explicit boundaries. Phase 2 remains unapproved and unimplemented.
+External Neon/Vercel/production SMTP deployment, Docker execution in this environment, non-Chromium browsers and production performance measurement are not claimed. See the final report for these explicit boundaries. This checklist records the Phase 1 release. Phase 2 was subsequently authorized; see PHASE_02_CHECKLIST.md for its current status.

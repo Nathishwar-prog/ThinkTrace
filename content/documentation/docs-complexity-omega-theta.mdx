@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Big Omega and Big Theta">
+
+Omega is an asymptotic lower bound; Theta is a simultaneous upper and lower bound by constant multiples. These notations describe functions, not best/worst labels.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+For n>=7, 3n &lt;= 3n+7 &lt;= 4n, establishing Theta(n). A full traversal of n values performs at least n visits and at most a constant amount per visit under the chosen model.
+
+## Properties and analysis
+
+To establish Theta(g), provide both O(g) and Omega(g). A worst-case function can have a Theta bound; a best-case function can also have one. Lower bounds for problems differ from lower bounds for one implementation.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+The comparison-sorting lower bound assumes arbitrary comparison-based ordering, not bounded-integer counting methods. Always state the model behind a lower-bound claim.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Big O, Big Omega, and Big Theta](/learn/complexity-analysis/asymptotic-bounds)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

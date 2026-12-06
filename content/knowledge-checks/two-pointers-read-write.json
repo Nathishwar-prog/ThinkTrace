@@ -1,0 +1,70 @@
+[
+  {
+    "id": "two-pointers-read-write-01",
+    "lessonId": "two-pointers-read-write",
+    "type": "numeric",
+    "prompt": "What logical length results from deduplicating [1,1,2,2,3]?",
+    "options": [],
+    "answer": 3,
+    "explanation": "Deduplicate sorted [1,1,2,2,3]. Keep the first 1 at write=1. Skip the next 1, write 2 at index 1, skip its duplicate, then write 3 at index 2. Return logical length 3; only the prefix [1,2,3] is the result, regardless of stale suffix values.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "two-pointers-read-write-02",
+    "lessonId": "two-pointers-read-write",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains same-direction and read/write pointers?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before reading index r, the prefix below write contains one representative of each distinct value seen so far. Sortedness places equal values consecutively, so comparing with the last kept value detects duplicates. Every kept value is written at or before r."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before reading index r, the prefix below write contains one representative of each distinct value seen so far. Sortedness places equal values consecutively, so comparing with the last kept value detects duplicates. Every kept value is written at or before r. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "two-pointers-read-write-03",
+    "lessonId": "two-pointers-read-write",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for same-direction and read/write pointers.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "O(n) time and O(1) auxiliary space. Returning a new trimmed array adds output allocation; a logical-length API avoids that allocation."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not claim the entire physical buffer is the compacted result unless it is resized. Without sortedness, comparing only to the last kept value misses nonadjacent duplicates. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

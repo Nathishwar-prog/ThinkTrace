@@ -1,0 +1,28 @@
+{
+  "id": "computational-thinking-decomposition",
+  "slug": "decomposition",
+  "moduleId": "module-1",
+  "title": "Problem decomposition and abstraction",
+  "description": "Decomposition assigns each part of a problem a clear contract.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["computational-thinking", "decomposition"],
+  "prerequisites": ["computational-thinking-thinking"],
+  "objectives": [
+    "Explain problem decomposition and abstraction using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "computational-thinking-decomposition-01",
+    "computational-thinking-decomposition-02",
+    "computational-thinking-decomposition-03"
+  ],
+  "documentation": ["foundations/computational-thinking"],
+  "examples": []
+}

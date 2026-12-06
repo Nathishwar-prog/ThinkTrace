@@ -1,0 +1,70 @@
+[
+  {
+    "id": "basic-problem-solving-optimization-01",
+    "lessonId": "basic-problem-solving-optimization",
+    "type": "numeric",
+    "prompt": "What is the maximum size-2 window sum in [2,1,5,1]?",
+    "options": [],
+    "answer": 6,
+    "explanation": "For [2,1,5,1] with window size 2, independently summing windows gives 3,6,6. The adjacent windows overlap. From sum=3, subtract outgoing 2 and add incoming 5 to obtain 6; then subtract 1 and add 1 to keep 6.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "basic-problem-solving-optimization-02",
+    "lessonId": "basic-problem-solving-optimization",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains brute force and optimization strategies?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The running sum initially equals the first full window. Every transition removes exactly the element leaving and adds exactly the element entering. Thus the optimized state matches the brute-force window sum at every start index."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The running sum initially equals the first full window. Every transition removes exactly the element leaving and adds exactly the element entering. Thus the optimized state matches the brute-force window sum at every start index. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "basic-problem-solving-optimization-03",
+    "lessonId": "basic-problem-solving-optimization",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for brute force and optimization strategies.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Independent sums take O((n-k+1)k), often bounded by O(nk). Initializing once and updating in constant time per window takes O(n) time and O(1) auxiliary space."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not optimize before stating the window-size contract. Initializing the maximum to zero fails when all full-window sums are negative. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

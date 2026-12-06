@@ -34,7 +34,7 @@ it("filters curriculum, opens details, and clears filters", () => {
   });
   expect(
     screen.getByText(
-      "1 of 40 modules · Curriculum metadata only. Lessons are planned.",
+      "1 of 40 modules · Available courses and planned curriculum.",
     ),
   ).toBeVisible();
   fireEvent.click(
@@ -50,7 +50,7 @@ it("filters curriculum, opens details, and clears filters", () => {
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
   expect(
     screen.getByText(
-      "40 of 40 modules · Curriculum metadata only. Lessons are planned.",
+      "40 of 40 modules · Available courses and planned curriculum.",
     ),
   ).toBeVisible();
 });

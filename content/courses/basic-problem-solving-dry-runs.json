@@ -1,0 +1,28 @@
+{
+  "id": "basic-problem-solving-dry-runs",
+  "slug": "dry-runs",
+  "moduleId": "module-6",
+  "title": "Pseudocode, dry runs, and debugging",
+  "description": "Pseudocode exposes logic without language syntax distractions.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["basic-problem-solving", "dry-runs"],
+  "prerequisites": ["basic-problem-solving-edge-cases"],
+  "objectives": [
+    "Explain pseudocode, dry runs, and debugging using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "basic-problem-solving-dry-runs-01",
+    "basic-problem-solving-dry-runs-02",
+    "basic-problem-solving-dry-runs-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

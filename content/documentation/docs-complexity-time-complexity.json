@@ -1,0 +1,14 @@
+{
+  "id": "docs-complexity-time-complexity",
+  "slug": "complexity/time-complexity",
+  "title": "Time complexity analysis",
+  "description": "Time complexity expresses operation growth as a function of input size under a stated computational model.",
+  "category": "complexity",
+  "order": 7,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["complexity-analysis-loop-analysis"],
+  "tags": ["complexity", "time-complexity", "time complexity analysis"]
+}

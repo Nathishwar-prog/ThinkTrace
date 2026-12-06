@@ -1,0 +1,70 @@
+[
+  {
+    "id": "two-pointers-pointer-selection-01",
+    "lessonId": "two-pointers-pointer-selection",
+    "type": "numeric",
+    "prompt": "How many output values result from merging lengths 3 and 3?",
+    "options": [],
+    "answer": 6,
+    "explanation": "Merge sorted [1,4,6] and [2,3,7]. Compare front values and append the smaller: 1,2,3,4,6, then remaining 7. Each cursor advances only when its value is emitted. A merged output contains six values; neither input cursor needs to move backward.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "two-pointers-pointer-selection-02",
+    "lessonId": "two-pointers-pointer-selection",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains two-pointer pattern recognition?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "two-pointers-pointer-selection-03",
+    "lessonId": "two-pointers-pointer-selection",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for two-pointer pattern recognition.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Merging lengths n and m takes O(n+m) time and O(n+m) output space, with O(1) cursor state. Pair-sum pointers instead use O(1) output when returning one pair."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "For an unsorted pair-sum query with original-index output, a hash map may be more suitable. Do not sort away information without retaining a mapping. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

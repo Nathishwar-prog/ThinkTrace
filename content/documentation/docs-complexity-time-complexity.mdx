@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Time complexity analysis">
+
+Time complexity expresses operation growth as a function of input size under a stated computational model.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Sequential regions add; independent full loops nest multiplicatively; variable inner bounds require summation. Pair enumeration costs n(n-1)/2. Repeated halving costs a number of iterations proportional to log₂(n).
+
+## Properties and analysis
+
+For a shared moving pointer, count total increments across all loops instead of multiplying syntactic bounds. An O(n) outer loop containing a while loop can still be O(n) when the inner pointer advances at most n times overall.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Distinguish worst-case, expected and amortized guarantees. Expected hashing assumes a probability model; amortized dynamic-array append bounds a sequence without assuming random inputs.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Analyzing loops and logarithmic growth](/learn/complexity-analysis/loop-analysis)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

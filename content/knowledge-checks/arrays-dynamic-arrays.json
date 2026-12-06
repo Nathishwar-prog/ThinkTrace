@@ -1,0 +1,70 @@
+[
+  {
+    "id": "arrays-dynamic-arrays-01",
+    "lessonId": "arrays-dynamic-arrays",
+    "type": "numeric",
+    "prompt": "How many existing elements shift when inserting at index 1 in a length-3 array?",
+    "options": [],
+    "answer": 2,
+    "explanation": "Insert 9 at index 1 into [2,4,6] with spare capacity. Shift 6 from index 2 to 3, then 4 from 1 to 2, and write 9 at 1. Result: [2,9,4,6]. Moving from right to left avoids overwriting values that still need to move.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "arrays-dynamic-arrays-02",
+    "lessonId": "arrays-dynamic-arrays",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains insertion, deletion, and dynamic arrays?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before each backward shift, the suffix already moved is in its final position and the unshifted prefix remains intact. After shifting, index 1 is the only gap. Writing the new value and incrementing length completes the operation. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-dynamic-arrays-03",
+    "lessonId": "arrays-dynamic-arrays",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for insertion, deletion, and dynamic arrays.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Insertion or deletion at index i shifts O(n-i) elements. Append is amortized O(1) under geometric growth, but an individual resize costs O(n). Capacity storage is O(n); a resize can temporarily require another allocation."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Amortized does not mean every append is constant time or that inputs are random. C++ vector reallocation can invalidate references and iterators. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -42,5 +42,7 @@ export async function seed(url: string) {
 if (process.argv[1]?.endsWith("seed.ts")) {
   if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL");
   await seed(process.env.DATABASE_URL);
-  console.log("Seeded six levels and forty planned modules");
+  console.log(
+    "Seeded six levels and forty module definitions; existing publication states preserved",
+  );
 }

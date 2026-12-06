@@ -58,6 +58,34 @@ export function AppShell({
   const [collapsed, setCollapsed] = useState(preferences.sidebarCollapsed);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
+  const [contentResults, setContentResults] = useState<
+    { id: string; title: string; path: string; kind: string }[]
+  >([]);
+  const [searchStatus, setSearchStatus] = useState("");
+  useEffect(() => {
+    if (!open || !search.trim()) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        setSearchStatus("Searching…");
+        const response = await fetch(
+          `/api/search?q=${encodeURIComponent(search)}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) throw new Error();
+        const result = await response.json();
+        setContentResults(result.data);
+        setSearchStatus(result.data.length ? "" : "No content matches.");
+      } catch {
+        if (!controller.signal.aborted)
+          setSearchStatus("Content search unavailable. Try again.");
+      }
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search, open]);
   useEffect(() => {
     setTheme(preferences.theme.toLowerCase());
     document.documentElement.dataset.reducedMotion = String(
@@ -80,6 +108,10 @@ export function AppShell({
   const navigation = [
     { href: "/dashboard", title: "Dashboard", Icon: LayoutDashboard },
     { href: "/roadmap", title: "Roadmap", Icon: Route },
+    { href: "/learn", title: "Courses", Icon: BookOpen },
+    { href: "/docs", title: "Documentation", Icon: BookOpen },
+    { href: "/bookmarks", title: "Bookmarks", Icon: BookOpen },
+    { href: "/notes", title: "Notes", Icon: BookOpen },
     { href: "/profile", title: "Profile", Icon: User },
     { href: "/settings", title: "Settings", Icon: Settings },
     ...(role === "admin"
@@ -105,7 +137,7 @@ export function AppShell({
         <div key={group}>
           <p className="nav-group-label">{group} · UPCOMING</p>
           {upcoming
-            .filter((v) => v.group === group)
+            .filter((v) => v.group === group && v.phase !== 2)
             .map((item) => (
               <Tooltip key={item.path} label={`${item.title} · Upcoming`}>
                 <Link
@@ -248,7 +280,7 @@ export function AppShell({
       </div>
       <Dialog
         title="Find your next destination"
-        description="Search available pages and curriculum metadata. Course content is not available yet."
+        description="Search published lessons, documentation, pages and curriculum."
         open={open}
         onOpenChange={setOpen}
       >
@@ -259,7 +291,33 @@ export function AppShell({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <div className="search-results">
+        <div
+          className="search-results"
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+            const links = Array.from(e.currentTarget.querySelectorAll("a"));
+            const at = links.indexOf(
+              document.activeElement as HTMLAnchorElement,
+            );
+            const next =
+              links[
+                (at + (e.key === "ArrowDown" ? 1 : -1) + links.length) %
+                  links.length
+              ];
+            if (next) {
+              e.preventDefault();
+              next.focus();
+            }
+          }}
+        >
+          {search.trim() &&
+            contentResults.map((r) => (
+              <Link key={r.id} href={r.path} onClick={() => setOpen(false)}>
+                <small>{r.kind} · </small>
+                {r.title}
+              </Link>
+            ))}
+          <p role="status">{search.trim() ? searchStatus : ""}</p>
           {searchItems.length ? (
             searchItems.map((item) => (
               <Link

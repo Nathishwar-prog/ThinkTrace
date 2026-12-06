@@ -1,0 +1,86 @@
+## Understanding
+
+Auxiliary space is additional working storage beyond the input, with output storage stated separately. Recursion consumes stack frames even without an explicit array. Time-space trade-offs often exchange repeated work for stored information, but extra storage can affect cache behavior and real performance.
+
+<LearningObjectives
+  items={[
+    "Explain space complexity and trade-offs using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+To detect duplicates in [3,1,3], compare every pair using counters, or insert values into a set and stop when 3 is seen again. The pair method retains constant state; the set retains distinct values. Both return true, but they spend resources differently.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input.
+
+## Complexity
+
+Pair checking has O(n²) worst-case time and O(1) auxiliary space. Hash-set detection has expected O(n) time and O(n) space, with hashing assumptions and possible worse collision behavior.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not call recursive merge sort O(1) space because each individual frame holds few variables. Count all live frames and temporary arrays.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input.",
+    "Pair checking has O(n\u00b2) worst-case time and O(1) auxiliary space. Hash-set detection has expected O(n) time and O(n) space, with hashing assumptions and possible worse collision behavior.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+For a memory-constrained device, compare sorting in place then scanning with using a hash set. State the effect on original order.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Auxiliary space is additional working storage beyond the input, with output storage stated separately.",
+    "Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input.",
+    "Pair checking has O(n\u00b2) worst-case time and O(1) auxiliary space. Hash-set detection has expected O(n) time and O(n) space, with hashing assumptions and possible worse collision behavior.",
+  ]}
+/>
+
+## Further reading
+
+- [Big O notation](/docs/complexity/big-o)
+- [Big Omega and Big Theta](/docs/complexity/omega-theta)

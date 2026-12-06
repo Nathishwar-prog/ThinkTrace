@@ -1,0 +1,109 @@
+## Understanding
+
+On sorted input, opposite-direction pointers can search for a pair sum by eliminating impossible endpoints. If the smallest available plus largest available is too small, the smallest cannot pair successfully with anything left. If it is too large, the largest cannot pair successfully with anything left.
+
+<LearningObjectives
+  items={[
+    "Explain opposite-direction pointers using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For [1,2,4,7,11] and target 9, endpoints sum to 12, so move right from 4 to 3. Now 1+7=8, so move left to 1. Then 2+7=9, yielding indices 1 and 3. The pointers always refer to distinct positions while left&lt;right.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found.
+
+## Complexity
+
+O(n) time and O(1) auxiliary space on already sorted input. Sorting first costs additional time and can lose original indices unless they are stored with values.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+The elimination is invalid on unsorted input. Do not permit one element to pair with itself when the problem requires distinct indices.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found.",
+    "O(n) time and O(1) auxiliary space on already sorted input. Sorting first costs additional time and can lose original indices unless they are stored with values.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+SET left TO 0; SET right TO length - 1
+WHILE left < right
+    SET sum TO input[left] + input[right]
+    IF sum = target: RETURN left, right
+    IF sum < target: INCREMENT left
+    ELSE: DECREMENT right
+RETURN no pair
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="pair-sum" />
+
+## Explore the state
+
+<Demo kind="pointers" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Apply opposite pointers to ASCII palindrome checking. Explain why that proof uses mirrored equality rather than sorted-order elimination.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "On sorted input, opposite-direction pointers can search for a pair sum by eliminating impossible endpoints.",
+    "For a too-small sum, every remaining partner is no larger than the current right value, so the left value is unusable. The symmetric sorted-order argument eliminates right for a too-large sum. A valid undiscarded pair therefore remains until found.",
+    "O(n) time and O(1) auxiliary space on already sorted input. Sorting first costs additional time and can lose original indices unless they are stored with values.",
+  ]}
+/>
+
+## Further reading
+
+- [Two pointers](/docs/patterns/two-pointers)

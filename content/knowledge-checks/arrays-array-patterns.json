@@ -1,0 +1,95 @@
+[
+  {
+    "id": "arrays-array-patterns-01",
+    "lessonId": "arrays-array-patterns",
+    "type": "numeric",
+    "prompt": "What is the second-largest distinct value in [7,7,2,5]?",
+    "options": [],
+    "answer": 5,
+    "explanation": "For [7,7,2,5], first=7 and second is absent. The repeated 7 does not change either candidate. Reading 2 sets second=2; reading 5 updates it to 5. For stable removal of zeros in [0,3,0,4], write nonzeros to positions 0 and 1, then fill the remaining suffix with zeros: [3,4,0,0].",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "arrays-array-patterns-02",
+    "lessonId": "arrays-array-patterns",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains array patterns and optimization?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The two candidates are the largest two distinct values in the processed prefix. Compaction maintains that positions below write contain exactly the kept prefix values in their original order. The read index never falls behind a write into unread input."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The two candidates are the largest two distinct values in the processed prefix. Compaction maintains that positions below write contain exactly the kept prefix values in their original order. The read index never falls behind a write into unread input. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-array-patterns-03",
+    "lessonId": "arrays-array-patterns",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for array patterns and optimization.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Each scan is O(n) time and O(1) auxiliary space. Hash-based duplicate detection uses expected O(n) time and O(n) space. Sorting first changes order and generally costs O(n log n)."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "A second-largest algorithm must ignore values equal to the maximum. A move-zero algorithm that swaps arbitrarily can destroy the required order of nonzero values. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-array-patterns-04",
+    "lessonId": "arrays-array-patterns",
+    "type": "edge-case",
+    "prompt": "Which input exposes initializing the second-largest distinct candidate to zero?",
+    "options": [
+      {
+        "id": "negative",
+        "text": "[-8,-2,-5]"
+      },
+      {
+        "id": "positive",
+        "text": "[3,8,5]"
+      },
+      {
+        "id": "ascending",
+        "text": "[1,2,3]"
+      }
+    ],
+    "answer": "negative",
+    "explanation": "All valid candidates are negative. A zero sentinel can be mistaken for a value that never occurred; represent absence explicitly.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

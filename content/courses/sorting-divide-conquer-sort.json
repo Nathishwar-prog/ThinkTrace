@@ -1,0 +1,28 @@
+{
+  "id": "sorting-divide-conquer-sort",
+  "slug": "divide-conquer-sort",
+  "moduleId": "module-14",
+  "title": "Merge sort and an introduction to quicksort",
+  "description": "Divide-and-conquer solves smaller subproblems and combines their results.",
+  "order": 4,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sorting", "divide-conquer-sort"],
+  "prerequisites": ["sorting-insertion-sort"],
+  "objectives": [
+    "Explain merge sort and an introduction to quicksort using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "sorting-divide-conquer-sort-01",
+    "sorting-divide-conquer-sort-02",
+    "sorting-divide-conquer-sort-03"
+  ],
+  "documentation": ["sorting/bubble-selection", "sorting/insertion"],
+  "examples": ["merge-sort"]
+}

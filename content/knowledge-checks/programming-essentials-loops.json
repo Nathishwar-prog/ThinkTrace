@@ -1,0 +1,70 @@
+[
+  {
+    "id": "programming-essentials-loops-01",
+    "lessonId": "programming-essentials-loops",
+    "type": "numeric",
+    "prompt": "How many unordered index pairs exist for n=4?",
+    "options": [],
+    "answer": 6,
+    "explanation": "For n=4, enumerate pairs with i from 0 through 3 and j from i+1 through 3. The rows contribute 3, 2, 1 and 0 pairs, for 6 total. Every pair has a smaller and larger index; equal-index pairs and reversed duplicates are excluded.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "programming-essentials-loops-02",
+    "lessonId": "programming-essentials-loops",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains loops, iteration, and nested loops?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Each distinct unordered index pair has exactly one smaller index i and appears once in that row. The bounds ensure no other pair is generated. Both loop counters move toward finite upper limits."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Each distinct unordered index pair has exactly one smaller index i and appears once in that row. The bounds ensure no other pair is generated. Both loop counters move toward finite upper limits. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "programming-essentials-loops-03",
+    "lessonId": "programming-essentials-loops",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for loops, iteration, and nested loops.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "The total is n(n-1)/2, so Theta(n\u00b2) time. Keeping only counters uses O(1) space; storing all pairs requires Theta(n\u00b2) output space."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "A nested loop is not automatically quadratic: if the inner bound is always 5, total work is linear. Distinguish output storage from working memory. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

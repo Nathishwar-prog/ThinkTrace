@@ -1,6 +1,6 @@
 # Product roadmap
 
-Only Phase 1 is authorized. Every phase must pass its own completion gate before receiving a release tag. Do not implement Phase 2 without approval.
+Phases 1 and 2 are authorized. Every phase must pass its own completion gate before receiving a release tag. Phase 3 remains unapproved.
 
 1. **Application Foundation** — monorepo, design, accounts, onboarding, roadmap, learner/admin workspace.
 2. **Course and Documentation Engine** — structured educational content and documentation.

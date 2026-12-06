@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Sliding window">
+
+Maintain state for a contiguous interval while its boundaries move. Fixed-size and variable-size windows use different movement rules.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+A fixed sum updates as next=current-outgoing+incoming. For maximum fixed sum, initialize best from the first valid window. For positive-input minimum length, grow right then shrink left while the sum meets the target.
+
+## Properties and analysis
+
+Fixed rolling sums take O(n) time and O(1) auxiliary space. A valid variable-window scan is linear when each boundary advances at most n times. Distinct-character state needs a set or frequency map.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Negative numbers invalidate some sum-based monotonic shrink rules, but not fixed-window arithmetic. [1,-1,5] with target 5 exposes a positive-only minimum-length algorithm’s failure on arbitrary integers.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Window patterns and limitations](/learn/sliding-window/window-limitations)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

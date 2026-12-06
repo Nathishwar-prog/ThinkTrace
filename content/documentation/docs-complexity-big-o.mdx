@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Big O notation">
+
+f(n) is O(g(n)) when constants c>0 and n0 exist such that 0&lt;=f(n)&lt;=c\*g(n) for every n>=n0. This is an asymptotic upper bound.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+3n+7 is O(n): choose c=4 and n0=7. It is also O(n²), but the linear bound is more informative. For a sum of polynomial terms, the largest power dominates as n grows.
+
+## Properties and analysis
+
+Specify the function being bounded: worst-case comparisons, expected hash operations or best-case runtime. Big O itself does not select a case. Logarithm bases differ only by a constant.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Do not drop a variable such as k from O(nk) unless k is independently bounded. Constant factors still matter to practical performance even when omitted asymptotically.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Big O, Big Omega, and Big Theta](/learn/complexity-analysis/asymptotic-bounds)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

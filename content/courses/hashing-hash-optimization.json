@@ -1,0 +1,28 @@
+{
+  "id": "hashing-hash-optimization",
+  "slug": "hash-optimization",
+  "moduleId": "module-9",
+  "title": "Hashing-based problem optimization",
+  "description": "Complement lookup replaces repeated pair scans with stored information about earlier values.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["hashing", "hash-optimization"],
+  "prerequisites": ["hashing-hash-sets"],
+  "objectives": [
+    "Explain hashing-based problem optimization using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "hashing-hash-optimization-01",
+    "hashing-hash-optimization-02",
+    "hashing-hash-optimization-03"
+  ],
+  "documentation": ["hashing/maps", "hashing/sets"],
+  "examples": ["two-sum"]
+}

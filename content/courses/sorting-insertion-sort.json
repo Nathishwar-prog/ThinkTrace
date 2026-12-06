@@ -1,0 +1,28 @@
+{
+  "id": "sorting-insertion-sort",
+  "slug": "insertion-sort",
+  "moduleId": "module-14",
+  "title": "Insertion sort and nearly sorted input",
+  "description": "Insertion sort maintains a sorted prefix and inserts the next key into it.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sorting", "insertion-sort"],
+  "prerequisites": ["sorting-elementary-sorts"],
+  "objectives": [
+    "Explain insertion sort and nearly sorted input using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "sorting-insertion-sort-01",
+    "sorting-insertion-sort-02",
+    "sorting-insertion-sort-03"
+  ],
+  "documentation": ["sorting/bubble-selection", "sorting/insertion"],
+  "examples": ["insertion-sort"]
+}

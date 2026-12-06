@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sorting-sorting-fundamentals-01",
+    "lessonId": "sorting-sorting-fundamentals",
+    "type": "numeric",
+    "prompt": "How many records have key 2 in (A,2),(B,1),(C,2)?",
+    "options": [],
+    "answer": 2,
+    "explanation": "Records (A,2),(B,1),(C,2) sorted stably by the numeric key become (B,1),(A,2),(C,2). A and C remain in original order. Sorting only the keys loses record identity, so stability must be checked with distinguishable equal-key records.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sorting-sorting-fundamentals-02",
+    "lessonId": "sorting-sorting-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains sorting, stability, and in-place operations?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Correct sorting requires both ordered output and preservation of the input multiset. An array filled with the minimum is ordered but not a valid sort. Stability is an additional property beyond these two requirements. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sorting-sorting-fundamentals-03",
+    "lessonId": "sorting-sorting-fundamentals",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for sorting, stability, and in-place operations.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "General comparison sorting needs Omega(n log n) comparisons in the worst case for arbitrary distinct inputs. Specialized counting/radix methods use extra assumptions and are outside this comparison lower bound."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not use a comparator based on subtraction when subtraction can overflow. Stability and in-place behavior are independent properties. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

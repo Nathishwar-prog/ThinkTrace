@@ -1,0 +1,70 @@
+[
+  {
+    "id": "hashing-hash-sets-01",
+    "lessonId": "hashing-hash-sets",
+    "type": "numeric",
+    "prompt": "What is the first unique value in [4,4,7,2,2]?",
+    "options": [],
+    "answer": 7,
+    "explanation": "Scan [6,2,9,2]. Insert 6, then 2, then 9. Before inserting the final 2, membership succeeds, proving a duplicate. For first unique value, count all values first, then scan the original order: [4,4,7,2,2] yields 7.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "hashing-hash-sets-02",
+    "lessonId": "hashing-hash-sets",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains hash sets, collisions, and counting?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before each duplicate test, the set contains exactly earlier values. Membership therefore implies a distinct earlier index. For first unique, a second ordered scan is needed because counts alone do not encode which unique value appeared first."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before each duplicate test, the set contains exactly earlier values. Membership therefore implies a distinct earlier index. For first unique, a second ordered scan is needed because counts alone do not encode which unique value appeared first. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "hashing-hash-sets-03",
+    "lessonId": "hashing-hash-sets",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for hash sets, collisions, and counting.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected O(n) time and O(u) space. Two passes are still linear. Iteration order guarantees vary by language and container; do not rely on an unspecified order."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Returning any key with count 1 may violate first-unique semantics. A set cannot answer how many times an element occurs. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

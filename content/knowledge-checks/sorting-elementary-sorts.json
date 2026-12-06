@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sorting-elementary-sorts-01",
+    "lessonId": "sorting-elementary-sorts",
+    "type": "numeric",
+    "prompt": "How many swaps occur in the first bubble pass over [3,1,2]?",
+    "options": [],
+    "answer": 2,
+    "explanation": "A bubble pass over [3,1,2] swaps 3 with 1 to get [1,3,2], then 3 with 2 to get [1,2,3]. Selection sort scans all three values, selects 1 and swaps it with 3, obtaining [1,3,2] after its first pass.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sorting-elementary-sorts-02",
+    "lessonId": "sorting-elementary-sorts",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains bubble sort and selection sort?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sorting-elementary-sorts-03",
+    "lessonId": "sorting-elementary-sorts",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for bubble sort and selection sort.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Both have O(n\u00b2) worst-case time and O(1) auxiliary space. Selection uses Theta(n\u00b2) comparisons even when sorted, but only O(n) swaps. Bubble with an early-exit flag has O(n) best-case time."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Bubble is stable when equal values are not swapped. Ordinary selection sort can move equal records past one another and is not stable. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

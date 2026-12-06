@@ -1,0 +1,28 @@
+{
+  "id": "arrays-array-traversal",
+  "slug": "array-traversal",
+  "moduleId": "module-7",
+  "title": "Traversal, searching, and aggregation",
+  "description": "Traversal systematically visits each element.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["arrays", "array-traversal"],
+  "prerequisites": ["arrays-array-fundamentals"],
+  "objectives": [
+    "Explain traversal, searching, and aggregation using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "arrays-array-traversal-01",
+    "arrays-array-traversal-02",
+    "arrays-array-traversal-03"
+  ],
+  "documentation": ["arrays/overview", "arrays/dynamic"],
+  "examples": ["sum"]
+}

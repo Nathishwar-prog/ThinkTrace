@@ -1,0 +1,28 @@
+{
+  "id": "computational-thinking-recognition",
+  "slug": "recognition",
+  "moduleId": "module-1",
+  "title": "Pattern recognition and algorithmic reasoning",
+  "description": "A pattern is a recurring relationship between input, state and output.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["computational-thinking", "recognition"],
+  "prerequisites": ["computational-thinking-decomposition"],
+  "objectives": [
+    "Explain pattern recognition and algorithmic reasoning using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "computational-thinking-recognition-01",
+    "computational-thinking-recognition-02",
+    "computational-thinking-recognition-03"
+  ],
+  "documentation": ["foundations/computational-thinking"],
+  "examples": []
+}

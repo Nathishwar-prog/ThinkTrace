@@ -1,0 +1,95 @@
+[
+  {
+    "id": "hashing-hash-optimization-01",
+    "lessonId": "hashing-hash-optimization",
+    "type": "numeric",
+    "prompt": "What complement is needed for value 7 when the target is 9?",
+    "options": [],
+    "answer": 2,
+    "explanation": "For [2,7,11,15] and target 9, index 0 has value 2 and no earlier complement 7; store 2->0. At index 1, value 7 needs complement 2, found at index 0. Return [0,1]. For [3] and target 6, lookup before insertion correctly finds no pair.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "hashing-hash-optimization-02",
+    "lessonId": "hashing-hash-optimization",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains hashing-based problem optimization?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "hashing-hash-optimization-03",
+    "lessonId": "hashing-hash-optimization",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for hashing-based problem optimization.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected O(n) time and O(n) space versus O(n\u00b2) time and O(1) space for pair enumeration. The map approach does not require sorted input and can preserve original indices."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Inserting before lookup permits self-pairing. Decide whether any pair is acceptable and whether duplicate values should retain their first or latest position. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "hashing-hash-optimization-04",
+    "lessonId": "hashing-hash-optimization",
+    "type": "ordering",
+    "prompt": "Arrange the steps for a Two Sum scan that cannot reuse the current index.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Read the next value and calculate its complement"
+      },
+      {
+        "id": "b",
+        "text": "Look for the complement among previously seen values"
+      },
+      {
+        "id": "c",
+        "text": "If no match was found, store the current value and index"
+      }
+    ],
+    "answer": ["a", "b", "c"],
+    "explanation": "Lookup must happen before inserting the current value, so every stored candidate comes from an earlier index.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

@@ -3345,3 +3345,7 @@ Then implement every required milestone, verify the actual application, fix disc
 Build ThinkTrace with the craftsmanship expected from a premium developer-focused educational platform.
 
 BEGIN PHASE 1 IMPLEMENTATION NOW.
+
+## Approved Phase 2 specification
+
+The complete authorized Phase 2 brief is preserved in [PHASE_02_REQUIREMENTS.md](PHASE_02_REQUIREMENTS.md). It supersedes earlier statements that Phase 2 is unapproved; Phase 3 remains excluded.

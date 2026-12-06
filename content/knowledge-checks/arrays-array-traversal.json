@@ -1,0 +1,82 @@
+[
+  {
+    "id": "arrays-array-traversal-01",
+    "lessonId": "arrays-array-traversal",
+    "type": "numeric",
+    "prompt": "What is the sum of [5,-2,8]?",
+    "options": [],
+    "answer": 11,
+    "explanation": "For [5,-2,8], a sum accumulator progresses 0,5,3,11. A maximum initialized to 5 stays 5 after -2 and becomes 8 after 8. A sortedness check compares adjacent pairs; [1,1,3] is nondecreasing because equality is allowed.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "arrays-array-traversal-02",
+    "lessonId": "arrays-array-traversal",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains traversal, searching, and aggregation?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-array-traversal-03",
+    "lessonId": "arrays-array-traversal",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for traversal, searching, and aggregation.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Full aggregation is Theta(n) time and O(1) auxiliary space. Linear search has O(n) worst-case and O(1) best-case time. Checking sortedness can stop at the first violation."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "An empty sum is 0, but an empty maximum needs an explicit absence/error policy. Initializing a maximum to 0 is incorrect for all-negative data. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-array-traversal-04",
+    "lessonId": "arrays-array-traversal",
+    "type": "output",
+    "prompt": "Predict the printed sum after traversing [5,-2,8] with total initialized to zero.",
+    "options": [],
+    "answer": "11",
+    "explanation": "The accumulator states are 0, 5, 3 and 11. Each element contributes once.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "sorting-insertion-sort-01",
+    "lessonId": "sorting-insertion-sort",
+    "type": "numeric",
+    "prompt": "How many values shift when inserting 1 into sorted prefix [2,3,5]?",
+    "options": [],
+    "answer": 3,
+    "explanation": "For [2,5,3,1], the prefix [2,5] is sorted. Save key=3, shift 5 right, and write 3 to obtain [2,3,5,1]. For key=1, shift 5,3,2 and write 1 at the front. The result is [1,2,3,5].",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sorting-insertion-sort-02",
+    "lessonId": "sorting-insertion-sort",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains insertion sort and nearly sorted input?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before each outer iteration, the prefix is sorted and contains the original prefix multiset. Shifting values larger than key opens its unique stable insertion point. Inserting key extends the sorted prefix by one. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sorting-insertion-sort-03",
+    "lessonId": "sorting-insertion-sort",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for insertion sort and nearly sorted input.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Best-case Theta(n) comparisons on sorted input, worst-case Theta(n\u00b2) on reverse order, and O(1) auxiliary space. Work is O(n+I), where I is the inversion count, for the standard implementation."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Shift only values strictly larger than the key to retain stability. Check j>=0 before reading a[j], particularly in languages with unsigned indices. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sorting-insertion-sort-04",
+    "lessonId": "sorting-insertion-sort",
+    "type": "complexity",
+    "prompt": "What is the best-case running time of standard insertion sort on already sorted input?",
+    "options": [
+      {
+        "id": "linear",
+        "text": "Theta(n)"
+      },
+      {
+        "id": "quadratic",
+        "text": "Theta(n\u00b2)"
+      },
+      {
+        "id": "constant",
+        "text": "Theta(1)"
+      }
+    ],
+    "answer": "linear",
+    "explanation": "Each key needs only the boundary comparison, so the total is linear even though the worst case is quadratic.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

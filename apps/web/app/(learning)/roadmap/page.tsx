@@ -1,3 +1,5 @@
+import { learningSnapshot } from "@/lib/server/learning";
+import { moduleLessons } from "@/lib/server/content";
 import { Suspense } from "react";
 import { requireCompletedOnboarding } from "@/lib/server/auth";
 import { getCurriculum } from "@/lib/server/services";
@@ -7,6 +9,21 @@ import { recommendedLevel } from "@thinktrace/shared";
 export default async function Page() {
   const { profile } = await requireCompletedOnboarding();
   const data = await getCurriculum();
+  const learning = await learningSnapshot();
+  const enriched = data.modules.map((m) => {
+    const ls = moduleLessons(m.id);
+    return {
+      ...m,
+      lessonCount: ls.length,
+      completedLessons: ls.filter((l) => learning.completed.includes(l.meta.id))
+        .length,
+      estimatedMinutes: ls.reduce(
+        (sum, l) =>
+          sum + ("estimatedMinutes" in l.meta ? l.meta.estimatedMinutes : 0),
+        0,
+      ),
+    };
+  });
   return (
     <>
       <PageHeader
@@ -19,7 +36,7 @@ export default async function Page() {
         based on your selected experience. Explore any topic freely.
       </Alert>
       <Suspense>
-        <Roadmap {...data} />
+        <Roadmap levels={data.levels} modules={enriched} />
       </Suspense>
     </>
   );

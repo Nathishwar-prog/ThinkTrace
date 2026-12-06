@@ -1,4 +1,4 @@
-name: Phase 1 quality gate
+name: ThinkTrace quality gate
 on:
   push:
     branches: [main]
@@ -47,12 +47,22 @@ jobs:
         run: node -e "const secret = require('crypto').randomBytes(48).toString('hex'); console.log('::add-mask::' + secret); require('fs').appendFileSync(process.env.GITHUB_ENV, 'BETTER_AUTH_SECRET=' + secret + '\n')"
       - name: Create local environment file for CLI commands
         run: node -e "require('fs').writeFileSync('.env', '')"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: pnpm content:validate
+      - run: pnpm content:manifest
+      - run: pnpm content:index
+      - run: pnpm content:check-examples
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test:unit
       - run: pnpm db:migrate
       - run: pnpm db:seed
+      - run: pnpm content:sync
+      - run: pnpm content:sync
       - run: pnpm test:integration
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium

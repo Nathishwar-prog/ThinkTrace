@@ -1,0 +1,28 @@
+{
+  "id": "strings-string-patterns",
+  "slug": "string-patterns",
+  "moduleId": "module-8",
+  "title": "String problem-solving techniques",
+  "description": "Select a string technique from the relationship required: equal counts suggest a frequency map, mirrored positions suggest two pointers, and a contiguous segment with a maintained condition suggests a window.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["strings", "string-patterns"],
+  "prerequisites": ["strings-string-frequencies"],
+  "objectives": [
+    "Explain string problem-solving techniques using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "strings-string-patterns-01",
+    "strings-string-patterns-02",
+    "strings-string-patterns-03"
+  ],
+  "documentation": ["strings/overview"],
+  "examples": ["unique-substring"]
+}

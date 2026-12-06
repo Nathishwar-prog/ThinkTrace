@@ -1,0 +1,14 @@
+{
+  "id": "docs-searching-linear",
+  "slug": "searching/linear",
+  "title": "Linear search",
+  "description": "Sequentially inspect candidates until the required match is found or all are exhausted. No sorting precondition is required.",
+  "category": "searching",
+  "order": 15,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["searching-linear-search"],
+  "tags": ["searching", "linear", "linear search"]
+}

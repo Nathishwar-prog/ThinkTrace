@@ -1,0 +1,28 @@
+{
+  "id": "basic-problem-solving-contracts",
+  "slug": "contracts",
+  "moduleId": "module-6",
+  "title": "Understanding statements and constraints",
+  "description": "A problem statement becomes actionable when inputs, outputs, constraints and assumptions are explicit.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["basic-problem-solving", "contracts"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain understanding statements and constraints using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "basic-problem-solving-contracts-01",
+    "basic-problem-solving-contracts-02",
+    "basic-problem-solving-contracts-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

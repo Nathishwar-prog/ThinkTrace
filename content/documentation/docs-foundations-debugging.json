@@ -1,0 +1,14 @@
+{
+  "id": "docs-foundations-debugging",
+  "slug": "foundations/debugging",
+  "title": "Debugging and dry-run techniques",
+  "description": "A dry run is a manual execution trace. Debugging locates a divergence between required and observed behavior, then corrects its cause.",
+  "category": "foundations",
+  "order": 3,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["basic-problem-solving-dry-runs"],
+  "tags": ["foundations", "debugging", "debugging and dry-run techniques"]
+}

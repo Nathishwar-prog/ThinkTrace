@@ -1,0 +1,14 @@
+{
+  "id": "docs-hashing-collisions",
+  "slug": "hashing/collisions",
+  "title": "Hashing and collision handling",
+  "description": "A collision occurs when distinct keys map to the same hash or bucket. Collision resolution preserves their separate identities.",
+  "category": "data-structures",
+  "order": 14,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["hashing-hash-fundamentals"],
+  "tags": ["data-structures", "collisions", "hashing and collision handling"]
+}

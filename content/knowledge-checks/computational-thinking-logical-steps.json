@@ -1,0 +1,70 @@
+[
+  {
+    "id": "computational-thinking-logical-steps-01",
+    "lessonId": "computational-thinking-logical-steps",
+    "type": "numeric",
+    "prompt": "What total is returned for [6,1,4]?",
+    "options": [],
+    "answer": 11,
+    "explanation": "For [6,1,4], start total=0 and index=0. Add 6 to get (index=1,total=6), then 1 to get (2,7), then 4 to get (3,11). Stop when index equals the length. An empty array performs no additions and returns 0.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "computational-thinking-logical-steps-02",
+    "lessonId": "computational-thinking-logical-steps",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains transforming problems into logical steps?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Before iteration i, total equals the sum of indices below i. Adding element i extends that prefix by one. The remaining count n-i decreases each iteration, so at termination the prefix is the whole array."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Before iteration i, total equals the sum of indices below i. Adding element i extends that prefix by one. The remaining count n-i decreases each iteration, so at termination the prefix is the whole array. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "computational-thinking-logical-steps-03",
+    "lessonId": "computational-thinking-logical-steps",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for transforming problems into logical steps.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Theta(n) additions and O(1) extra state in a bounded-number model. Numeric overflow must be considered when the language uses fixed-width integers."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Using index <= length accesses an invalid element. Updating the index only under a condition can prevent termination. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "docs-complexity-space-complexity",
+  "slug": "complexity/space-complexity",
+  "title": "Space complexity analysis",
+  "description": "Auxiliary space counts additional live working storage beyond the input, with output storage stated separately.",
+  "category": "complexity",
+  "order": 8,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["complexity-analysis-space-tradeoffs"],
+  "tags": ["complexity", "space-complexity", "space complexity analysis"]
+}

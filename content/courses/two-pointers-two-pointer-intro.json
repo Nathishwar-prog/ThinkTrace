@@ -1,0 +1,28 @@
+{
+  "id": "two-pointers-two-pointer-intro",
+  "slug": "two-pointer-intro",
+  "moduleId": "module-15",
+  "title": "Introduction to two pointers",
+  "description": "Two pointers track two positions whose movement reduces repeated work.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["two-pointers", "two-pointer-intro"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain introduction to two pointers using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "two-pointers-two-pointer-intro-01",
+    "two-pointers-two-pointer-intro-02",
+    "two-pointers-two-pointer-intro-03"
+  ],
+  "documentation": ["patterns/two-pointers"],
+  "examples": ["reverse"]
+}

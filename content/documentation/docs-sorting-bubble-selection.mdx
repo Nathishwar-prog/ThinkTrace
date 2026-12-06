@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Bubble and selection sort">
+
+Two elementary in-place comparison sorts: adjacent inversion exchange and repeated minimum selection.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Bubble each largest remaining element to the suffix; use a swapped flag for early exit. Selection scans the unsorted suffix for its minimum and swaps it into the prefix boundary.
+
+## Properties and analysis
+
+Bubble worst-case Theta(n²), best-case Theta(n) with early exit; stable with strict swaps. Selection Theta(n²) comparisons in all cases, O(n) swaps, usually unstable. Both use O(1) auxiliary space.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Useful for studying invariants and data movement, not a default choice for large general datasets. Selection’s few swaps can matter when writes are expensive, but comparisons remain quadratic.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Bubble sort and selection sort](/learn/sorting/elementary-sorts)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

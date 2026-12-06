@@ -1,0 +1,14 @@
+{
+  "id": "docs-arrays-dynamic",
+  "slug": "arrays/dynamic",
+  "title": "Dynamic arrays",
+  "description": "A resizable indexed sequence backed by capacity that may exceed its logical length. Geometric growth reserves room for future appends.",
+  "category": "data-structures",
+  "order": 10,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["arrays-dynamic-arrays"],
+  "tags": ["data-structures", "dynamic", "dynamic arrays"]
+}

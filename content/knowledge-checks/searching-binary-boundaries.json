@@ -1,0 +1,70 @@
+[
+  {
+    "id": "searching-binary-boundaries-01",
+    "lessonId": "searching-binary-boundaries",
+    "type": "numeric",
+    "prompt": "What is the lower-bound index of 2 in [1,2,2,4]?",
+    "options": [],
+    "answer": 1,
+    "explanation": "Find lower_bound(2) in [1,2,2,4] with low=0, high=4. mid=2 contains 2, so high=2. mid=1 contains 2, so high=1. mid=0 contains 1, so low=1. The bounds meet at 1, the first qualifying position.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "searching-binary-boundaries-02",
+    "lessonId": "searching-binary-boundaries",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains iterative boundaries and termination?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Maintain that all indices below low are smaller than target and all indices at or above high are at least target. Each update preserves these regions and shrinks high-low. At equality, the boundary separates them exactly. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "searching-binary-boundaries-03",
+    "lessonId": "searching-binary-boundaries",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for iterative boundaries and termination.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Theta(log(n+1)) comparisons and O(1) auxiliary space. Midpoint low+(high-low)/2 avoids the overflow risk of low+high in bounded integer arithmetic, with appropriate integer division."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Using low=mid can stall when mid equals low. Finding an equal element does not prove it is the first occurrence. A lower bound equal to n means no qualifying element exists. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

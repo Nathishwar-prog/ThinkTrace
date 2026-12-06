@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Hash maps">
+
+A mapping from distinct keys to associated values, organized through hashing and collision resolution.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Core operations are insert/update, lookup, membership and removal. Frequency counting uses count[key]=previousCount+1 with a zero default for absent keys. Use an explicit membership operation when null or zero are valid values.
+
+## Properties and analysis
+
+Expected O(1) basic operations rely on suitable hashing and load control. Hashing a long key has its own cost. Collision-heavy cases can degrade and language implementations may add mitigations with different bounds.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Equal keys must have equal hashes. Avoid mutating hash-relevant key state after insertion. JavaScript Map is a better general mapping abstraction than assuming every object property behaves as a safe dictionary key.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Hash maps and key-value storage](/learn/hashing/hash-maps)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

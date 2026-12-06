@@ -1,0 +1,85 @@
+## Understanding
+
+Choose fixed windows when length is prescribed; choose variable windows when validity supports a monotone boundary movement or a maintainable frequency condition. A window is not a universal solution to every subarray problem. State what the state stores and why a discarded boundary cannot be useful again.
+
+<LearningObjectives
+  items={[
+    "Explain window patterns and limitations using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For [1,-1,5] and target 5, a positive-only shrinking method may see total 5, record length 3, remove 1 to get 4 and stop shrinking. It misses the length-1 window [5], because removing the next negative would increase the sum. This counterexample exposes the invalid monotonic assumption.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption.
+
+## Complexity
+
+Valid two-boundary scans often take O(n) total movement. More general negative-value subarray problems may require prefix sums, hashing or monotonic structures, each with its own scope and analysis. Those deeper modules remain planned.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not transfer a positive-input proof to arbitrary integers. Do not confuse longest substring without repeats with longest subsequence without repeats.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption.",
+    "Valid two-boundary scans often take O(n) total movement. More general negative-value subarray problems may require prefix sums, hashing or monotonic structures, each with its own scope and analysis. Those deeper modules remain planned.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+For each task, choose and justify a method: maximum sum of exactly k values, longest ASCII substring without repeats, and minimum sum-at-least-target with negative values.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Choose fixed windows when length is prescribed; choose variable windows when validity supports a monotone boundary movement or a maintainable frequency condition.",
+    "A counterexample refutes a claimed general algorithm even if many examples pass. The positive-only proof depends specifically on every removal not increasing the sum. Fixed-size rolling sums remain correct with negatives because their algebraic invariant does not depend on that assumption.",
+    "Valid two-boundary scans often take O(n) total movement. More general negative-value subarray problems may require prefix sums, hashing or monotonic structures, each with its own scope and analysis. Those deeper modules remain planned.",
+  ]}
+/>
+
+## Further reading
+
+- [Sliding window](/docs/patterns/sliding-window)

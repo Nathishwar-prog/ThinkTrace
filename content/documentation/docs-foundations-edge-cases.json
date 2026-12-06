@@ -1,0 +1,14 @@
+{
+  "id": "docs-foundations-edge-cases",
+  "slug": "foundations/edge-cases",
+  "title": "Edge cases and test-case design",
+  "description": "An edge case probes a boundary or special category where behavior can differ from ordinary inputs. A test oracle independently supplies the expected outcome.",
+  "category": "foundations",
+  "order": 4,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["basic-problem-solving-edge-cases"],
+  "tags": ["foundations", "edge-cases", "edge cases and test-case design"]
+}

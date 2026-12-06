@@ -1,0 +1,28 @@
+{
+  "id": "basic-problem-solving-edge-cases",
+  "slug": "edge-cases",
+  "moduleId": "module-6",
+  "title": "Examples, edge cases, and test design",
+  "description": "Examples clarify intent; edge cases challenge assumptions.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["basic-problem-solving", "edge-cases"],
+  "prerequisites": ["basic-problem-solving-contracts"],
+  "objectives": [
+    "Explain examples, edge cases, and test design using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "basic-problem-solving-edge-cases-01",
+    "basic-problem-solving-edge-cases-02",
+    "basic-problem-solving-edge-cases-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

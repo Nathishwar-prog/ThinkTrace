@@ -11,3 +11,7 @@ Playwright runs production builds with real Better Auth, PostgreSQL and Mailpit.
 Install Chromium via `pnpm exec playwright install chromium`, or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to a compatible local binary. Use isolated nonproduction databases and email capture; E2E creates synthetic accounts. CI starts PostgreSQL/Mailpit services and runs the same gates. `pnpm test:coverage` generates unit coverage; no coverage percentage is claimed unless measured.
 
 Limitations: desktop Chromium is automated; Firefox/Safari and real assistive-technology audits are not yet certified. Core Web Vitals are targets, not measured production guarantees. Hosted SMTP deliverability and Neon/Vercel behavior require deployment configuration. See the phase report for actual results and counts.
+
+## Phase 2 extension
+
+Phase 2 adds content/evaluation/search/demo and interactive component tests, real PostgreSQL synchronization/ownership/concurrency tests, and an end-to-end course/reference/notebook journey. Run content:validate, content:manifest, content:index, content:check-examples, lint, format:check, typecheck, test:unit, test:integration, build and test:e2e. Sync twice after migrations/seed. Chromium screenshots cover 360/390/768/1024/1440/1920px, light/dark themes and reduced-motion controls. Final observed results belong in PHASE_02_REPORT.md.

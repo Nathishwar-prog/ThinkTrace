@@ -1,0 +1,70 @@
+[
+  {
+    "id": "strings-string-frequencies-01",
+    "lessonId": "strings-string-frequencies",
+    "type": "numeric",
+    "prompt": "How many occurrences of a are in aab?",
+    "options": [],
+    "answer": 2,
+    "explanation": "For listen and silent, each lowercase ASCII letter has equal counts, so they are anagrams. For aab and abb, the sets are both {a,b}, but counts differ. The string level is a palindrome: compare l with l, e with e, then stop at the middle v.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "strings-string-frequencies-02",
+    "lessonId": "strings-string-frequencies",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains frequencies, palindromes, and anagrams?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "strings-string-frequencies-03",
+    "lessonId": "strings-string-frequencies",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for frequencies, palindromes, and anagrams.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "For a fixed 26-letter alphabet, counting takes O(n+m) time and O(1) alphabet-sized space. For arbitrary distinct units, a map uses O(u) space. Palindrome checking takes O(n) time and O(1) auxiliary space on an indexable representation."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "A set cannot distinguish repeated letters. Removing punctuation or folding case changes the contract and must be done consistently for both strings. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

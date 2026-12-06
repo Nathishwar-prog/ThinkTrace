@@ -1,6 +1,6 @@
 # Curriculum
 
-See `packages/curriculum/src/index.ts` for the complete six-level, forty-module catalog and dependency graph. Both public and authenticated views read the same persisted PostgreSQL data. All modules are PLANNED.
+See `packages/curriculum/src/index.ts` for the complete six-level, forty-module catalog and dependency graph. Both public and authenticated views read the same persisted PostgreSQL data. Seed definitions begin PLANNED. Phase 2 synchronization publishes the eleven modules listed below; the others remain planned.
 
 MVP content groups for future development: problem-solving fundamentals; complexity analysis; arrays; strings; hashing; searching and sorting; two pointers; sliding window.
 
@@ -63,3 +63,7 @@ Recommendations are transparent: BEGINNER/BASIC → Level 1; INTERMEDIATE → Le
 38. Optimization Challenges.
 39. Interview Preparation.
 40. Assessment Arena.
+
+## Phase 2 extension
+
+Phase 2 publishes Computational Thinking (module-1), Programming Essentials (module-2), Complexity Analysis (module-4), Basic Problem-Solving (module-6), Arrays (7), Strings (8), Hashing (9), Searching (13), Sorting (14), Two Pointers (15), Sliding Window (16). Each has four lessons. Existing IDs are retained despite numbering differences in the Phase 2 brief. Twenty-nine other modules remain planned; availability is synchronized from validated source.

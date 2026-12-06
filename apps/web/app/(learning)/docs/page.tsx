@@ -1,23 +1,42 @@
 import Link from "next/link";
-import { upcoming } from "@/lib/navigation";
-import { Badge, Card, PageHeader } from "@thinktrace/ui";
-export default function Page() {
-  const item = upcoming.find((v) => v.path === "docs")!;
+import { PageHeader, Card } from "@thinktrace/ui";
+import { content } from "@/lib/server/content";
+import { ContentSearch } from "@/components/learning/library";
+export default function Docs() {
+  const articles = content.filter((e) => e.kind === "article");
   return (
     <>
-      <PageHeader eyebrow="ON THE ROADMAP" title={item.title} />
-      <Card>
-        <Badge>Phase {item.phase} · Upcoming</Badge>
-        <h2 style={{ marginTop: 20 }}>A foundation for what comes next.</h2>
-        <p>{item.description}</p>
-        <p>
-          ThinkTrace is in Phase 1: Application Foundation. This feature is not
-          available yet.
-        </p>
-        <Link href="/roadmap" className="button primary">
-          Explore your roadmap
-        </Link>
-      </Card>
+      <PageHeader
+        eyebrow="REFERENCE LIBRARY"
+        title="Documentation"
+        description="Definitions, implementation contracts, complexity and common pitfalls. Find a precise answer and return to your work."
+      />
+      <ContentSearch />
+      <div className="course-grid">
+        {[
+          ...new Set(
+            articles.map((e) => ("category" in e.meta ? e.meta.category : "")),
+          ),
+        ].map((category) => (
+          <Card key={category}>
+            <h2>{category.replaceAll("-", " ")}</h2>
+            <ul>
+              {articles
+                .filter(
+                  (e) => "category" in e.meta && e.meta.category === category,
+                )
+                .map((e) => (
+                  <li key={e.meta.id}>
+                    <Link href={e.path}>{e.meta.title}</Link>
+                  </li>
+                ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+      <p>
+        <Link href="/learn">Prefer a guided path? Explore courses →</Link>
+      </p>
     </>
   );
 }

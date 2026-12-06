@@ -1,0 +1,91 @@
+## Understanding
+
+A palindrome reads the same in both directions under a chosen normalization. Anagrams have equal character multiplicities, not merely equal character sets. Frequency counting captures multiplicity; opposite-direction comparison captures mirrored order. These solve different questions.
+
+<LearningObjectives
+  items={[
+    "Explain frequencies, palindromes, and anagrams using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For listen and silent, each lowercase ASCII letter has equal counts, so they are anagrams. For aab and abb, the sets are both &#123;a,b&#125;, but counts differ. The string level is a palindrome: compare l with l, e with e, then stop at the middle v.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region.
+
+## Complexity
+
+For a fixed 26-letter alphabet, counting takes O(n+m) time and O(1) alphabet-sized space. For arbitrary distinct units, a map uses O(u) space. Palindrome checking takes O(n) time and O(1) auxiliary space on an indexable representation.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+A set cannot distinguish repeated letters. Removing punctuation or folding case changes the contract and must be done consistently for both strings.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region.",
+    "For a fixed 26-letter alphabet, counting takes O(n+m) time and O(1) alphabet-sized space. For arbitrary distinct units, a map uses O(u) space. Palindrome checking takes O(n) time and O(1) auxiliary space on an indexable representation.",
+  ]}
+/>
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="strings" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Check whether a string is a permutation of a palindrome using count parity. Work out why at most one odd count is allowed.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A palindrome reads the same in both directions under a chosen normalization.",
+    "For anagrams, equal length and equal counts for every allowed character establish equality of multisets. For a palindrome, after k matching endpoint comparisons the outer k pairs are correct; the remaining interior is the only unchecked region.",
+    "For a fixed 26-letter alphabet, counting takes O(n+m) time and O(1) alphabet-sized space. For arbitrary distinct units, a map uses O(u) space. Palindrome checking takes O(n) time and O(1) auxiliary space on an indexable representation.",
+  ]}
+/>
+
+## Further reading
+
+- [Strings](/docs/strings/overview)

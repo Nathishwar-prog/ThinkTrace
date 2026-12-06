@@ -1,0 +1,28 @@
+{
+  "id": "programming-essentials-variables",
+  "slug": "variables",
+  "moduleId": "module-2",
+  "title": "Variables, data types, and expressions",
+  "description": "A variable gives a name to a value or reference.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["programming-essentials", "variables"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain variables, data types, and expressions using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "programming-essentials-variables-01",
+    "programming-essentials-variables-02",
+    "programming-essentials-variables-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

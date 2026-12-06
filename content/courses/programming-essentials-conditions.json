@@ -1,0 +1,28 @@
+{
+  "id": "programming-essentials-conditions",
+  "slug": "conditions",
+  "moduleId": "module-2",
+  "title": "Conditions and decision-making",
+  "description": "A conditional chooses a path from a Boolean predicate.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["programming-essentials", "conditions"],
+  "prerequisites": ["programming-essentials-variables"],
+  "objectives": [
+    "Explain conditions and decision-making using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "programming-essentials-conditions-01",
+    "programming-essentials-conditions-02",
+    "programming-essentials-conditions-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "docs-hashing-sets",
+  "slug": "hashing/sets",
+  "title": "Hash sets",
+  "description": "A collection representing distinct-key membership. Repeated insertion of an equal key does not add another member.",
+  "category": "data-structures",
+  "order": 13,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["hashing-hash-sets"],
+  "tags": ["data-structures", "sets", "hash sets"]
+}

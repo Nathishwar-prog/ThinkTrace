@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Arrays">
+
+An indexed sequence with a fixed logical ordering. Valid zero-based indices are 0 through n-1.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Read/write by index is constant-time in conventional random-access representations. Traversal is linear; locating an unknown value is linear without extra structure. Inserting in the middle shifts a suffix when order must be preserved.
+
+## Properties and analysis
+
+Java arrays have fixed length. C++ std::array has fixed compile-time size; std::vector resizes. Python lists contain references. JavaScript arrays have engine-dependent storage. The same conceptual index diagram does not imply identical physical memory.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Validate bounds and define empty-input behavior. Do not confuse allocated capacity with logical length or assume all values are stored inline in every language.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Array fundamentals, indexing, and representation](/learn/arrays/array-fundamentals)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

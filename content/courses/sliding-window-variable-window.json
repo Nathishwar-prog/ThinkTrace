@@ -1,0 +1,28 @@
+{
+  "id": "sliding-window-variable-window",
+  "slug": "variable-window",
+  "moduleId": "module-16",
+  "title": "Variable-size sliding windows",
+  "description": "Variable windows grow and shrink while maintaining a validity condition.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sliding-window", "variable-window"],
+  "prerequisites": ["sliding-window-fixed-window"],
+  "objectives": [
+    "Explain variable-size sliding windows using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "sliding-window-variable-window-01",
+    "sliding-window-variable-window-02",
+    "sliding-window-variable-window-03"
+  ],
+  "documentation": ["patterns/sliding-window"],
+  "examples": ["minimum-window"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@thinktrace/content-engine",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/schema.ts",
+    "./source": "./src/source.ts",
+    "./sync": "./src/sync.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@thinktrace/curriculum": "workspace:*",
+    "@thinktrace/database": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "minisearch": "^7.2.0",
+    "zod": "4.6.7"
+  }
+}

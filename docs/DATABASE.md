@@ -36,3 +36,7 @@ pnpm db:generate
 ```
 
 Do not replace an applied migration or regenerate against production without reviewing the change.
+
+## Phase 2 extension
+
+Phase 2 migration 0001 adds curriculum_lessons, lesson_prerequisites, documentation_articles, lesson_progress, lesson_reading_positions, knowledge_check_attempts, bookmarks, lesson_notes and content_revisions (23 tables total). Stable text content IDs are primary keys. Unique user/target constraints, positive version/duration checks, bounded answer/note data and an exactly-one bookmark target check are enforced. content:sync is transactional and advisory-locked, preserves progress and archives removals. Canonical MDX is not duplicated in PostgreSQL.

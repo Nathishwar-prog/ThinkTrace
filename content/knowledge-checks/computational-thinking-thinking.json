@@ -1,0 +1,70 @@
+[
+  {
+    "id": "computational-thinking-thinking-01",
+    "lessonId": "computational-thinking-thinking",
+    "type": "numeric",
+    "prompt": "What fee is charged for 8 late days under the stated cap?",
+    "options": [],
+    "answer": 10,
+    "explanation": "A library charges 2 units for each day late, capped at 10. For 0, 3 and 8 late days, the fees are 0, 6 and 10. First decide whether negative days are invalid; here they are rejected. A correct procedure validates days, multiplies by 2, then takes the smaller of that result and 10.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "computational-thinking-thinking-02",
+    "lessonId": "computational-thinking-thinking",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains introduction to computational thinking?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The uncapped product matches the per-day rule. Taking its minimum with 10 enforces the cap while leaving every smaller fee unchanged. Validation prevents an invalid negative fee."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The uncapped product matches the per-day rule. Taking its minimum with 10 enforces the cap while leaving every smaller fee unchanged. Validation prevents an invalid negative fee. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "computational-thinking-thinking-03",
+    "lessonId": "computational-thinking-thinking",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for introduction to computational thinking.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "A bounded arithmetic calculation takes constant time and constant auxiliary space in the fixed-width model. Reading an arbitrary-length integer would require accounting for its digits."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not confuse a business rule with an implementation detail. Rounding, currencies and invalid inputs must be agreed before code is written. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

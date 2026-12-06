@@ -1,0 +1,92 @@
+## Understanding
+
+A function packages a contract: accepted inputs, output and side effects. A parameter is a local binding; passing a reference value can still allow the function to mutate an object. Java is pass-by-value, including reference values. Python passes object references by assignment. C++ explicitly supports values and references. JavaScript passes primitive values and object reference values.
+
+<LearningObjectives
+  items={[
+    "Explain functions, parameters, and return values using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+A function maximum([3,8,5]) returns 8 without changing the input. Initialize best to the first element and scan the rest. The empty-list contract must be explicit: reject it or return an optional result. Initializing best to 0 would fail on [-8,-2].
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable.
+
+## Complexity
+
+A scan takes Theta(n) time and O(1) auxiliary space if it does not copy the input. Passing a C++ vector by value would add a linear copy; a const reference avoids it.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not assume rebinding a parameter changes a caller’s binding. Document in-place mutation, and avoid hidden global accumulators that survive between calls.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable.",
+    "A scan takes Theta(n) time and O(1) auxiliary space if it does not copy the input. Passing a C++ vector by value would add a linear copy; a const reference avoids it.",
+  ]}
+/>
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="maximum" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Design minAndMax for a nonempty array. State whether it mutates and how it reports two outputs in each language.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A function packages a contract: accepted inputs, output and side effects.",
+    "After each examined prefix, best is its maximum. Comparing the next element preserves that statement. A nonempty contract justifies reading the first value. Returning rather than printing keeps the result composable.",
+    "A scan takes Theta(n) time and O(1) auxiliary space if it does not copy the input. Passing a C++ vector by value would add a linear copy; a const reference avoids it.",
+  ]}
+/>
+
+## Further reading
+
+- [Algorithm and pseudocode reference](/docs/foundations/pseudocode)
+- [Debugging and dry-run techniques](/docs/foundations/debugging)

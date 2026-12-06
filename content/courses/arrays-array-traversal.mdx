@@ -1,0 +1,107 @@
+## Understanding
+
+Traversal systematically visits each element. An accumulator summarizes the visited prefix: sum, minimum, maximum or count. Choose initialization from the mathematical identity or a valid first element. A search may stop early, while a full aggregation usually must inspect every input value.
+
+<LearningObjectives
+  items={[
+    "Explain traversal, searching, and aggregation using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For [5,-2,8], a sum accumulator progresses 0,5,3,11. A maximum initialized to 5 stays 5 after -2 and becomes 8 after 8. A sortedness check compares adjacent pairs; [1,1,3] is nondecreasing because equality is allowed.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element.
+
+## Complexity
+
+Full aggregation is Theta(n) time and O(1) auxiliary space. Linear search has O(n) worst-case and O(1) best-case time. Checking sortedness can stop at the first violation.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+An empty sum is 0, but an empty maximum needs an explicit absence/error policy. Initializing a maximum to 0 is incorrect for all-negative data.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element.",
+    "Full aggregation is Theta(n) time and O(1) auxiliary space. Linear search has O(n) worst-case and O(1) best-case time. Checking sortedness can stop at the first violation.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+SET total TO 0
+FOR EACH value IN input
+    SET total TO total + value
+RETURN total
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="sum" />
+
+## Explore the state
+
+<Demo kind="traversal" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Compute sum, minimum and maximum in one traversal under a nonempty input contract. Explain why sharing the traversal preserves each invariant.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Traversal systematically visits each element.",
+    "After i iterations, sum equals the sum of the first i values. A maximum accumulator equals the largest examined value. For sortedness, if every adjacent pair is ordered, transitivity implies every earlier element is no larger than each later element.",
+    "Full aggregation is Theta(n) time and O(1) auxiliary space. Linear search has O(n) worst-case and O(1) best-case time. Checking sortedness can stop at the first violation.",
+  ]}
+/>
+
+## Further reading
+
+- [Arrays](/docs/arrays/overview)
+- [Dynamic arrays](/docs/arrays/dynamic)

@@ -1,0 +1,28 @@
+{
+  "id": "complexity-analysis-space-tradeoffs",
+  "slug": "space-tradeoffs",
+  "moduleId": "module-4",
+  "title": "Space complexity and trade-offs",
+  "description": "Auxiliary space is additional working storage beyond the input, with output storage stated separately.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["complexity-analysis", "space-tradeoffs"],
+  "prerequisites": ["complexity-analysis-loop-analysis"],
+  "objectives": [
+    "Explain space complexity and trade-offs using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "complexity-analysis-space-tradeoffs-01",
+    "complexity-analysis-space-tradeoffs-02",
+    "complexity-analysis-space-tradeoffs-03"
+  ],
+  "documentation": ["complexity/big-o", "complexity/omega-theta"],
+  "examples": []
+}

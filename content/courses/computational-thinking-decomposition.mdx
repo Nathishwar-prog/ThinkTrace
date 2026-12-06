@@ -1,0 +1,85 @@
+## Understanding
+
+Decomposition assigns each part of a problem a clear contract. Abstraction describes what a part guarantees without requiring callers to know its internal representation. Good boundaries reduce repeated reasoning: parsing an order, validating quantities and calculating a total are different responsibilities. An abstraction is useful only if it preserves information necessary for the requested output.
+
+<LearningObjectives
+  items={[
+    "Explain problem decomposition and abstraction using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+An order contains quantities [2,1] and unit prices [4,7]. Parse two item records, reject negative quantities, compute line totals [8,7], and sum to 15. Tax is deliberately outside this contract. Keeping customer hair color would add data without helping calculate the subtotal.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line.
+
+## Complexity
+
+For n order lines, validation and summation take Theta(n) time. A streaming implementation retains one line and a subtotal, using O(1) auxiliary space; collecting all line totals uses O(n).
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Separating code into functions does not guarantee good decomposition. Two functions that depend on each other’s hidden state still create a fragile boundary.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line.",
+    "For n order lines, validation and summation take Theta(n) time. A streaming implementation retains one line and a subtotal, using O(1) auxiliary space; collecting all line totals uses O(n).",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Split a grade-report generator into three contracts. Explain whether student names can be omitted from each stage.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Decomposition assigns each part of a problem a clear contract.",
+    "If every line total equals quantity times unit price, summing all and only those lines yields the subtotal. This argument relies on the parsing stage neither dropping nor duplicating a line.",
+    "For n order lines, validation and summation take Theta(n) time. A streaming implementation retains one line and a subtotal, using O(1) auxiliary space; collecting all line totals uses O(n).",
+  ]}
+/>
+
+## Further reading
+
+- [Computational thinking reference](/docs/foundations/computational-thinking)

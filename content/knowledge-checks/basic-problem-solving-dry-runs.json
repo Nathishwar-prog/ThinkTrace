@@ -1,0 +1,70 @@
+[
+  {
+    "id": "basic-problem-solving-dry-runs-01",
+    "lessonId": "basic-problem-solving-dry-runs",
+    "type": "numeric",
+    "prompt": "How many strictly positive values are in [-1,4,0,2]?",
+    "options": [],
+    "answer": 2,
+    "explanation": "To count positive values in [-1,4,0,2], start count=0. After each item the counts are 0,1,1,2. If the condition is value>=0, the count after zero becomes 2 and the final count 3. That third row pinpoints the wrong boundary predicate.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "basic-problem-solving-dry-runs-02",
+    "lessonId": "basic-problem-solving-dry-runs",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains pseudocode, dry runs, and debugging?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "basic-problem-solving-dry-runs-03",
+    "lessonId": "basic-problem-solving-dry-runs",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for pseudocode, dry runs, and debugging.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "The scan is Theta(n) time and O(1) working space. Writing a full dry-run table uses O(n) explanatory output, which is not required by the actual algorithm."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Printing only the final result hides the first wrong transition. Avoid changing several conditions at once; retain a failing test before applying a fix. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "docs-strings-overview",
+  "slug": "strings/overview",
+  "title": "Strings",
+  "description": "A representation of text as encoded units. Bytes, Unicode code points and grapheme clusters are different notions of character.",
+  "category": "data-structures",
+  "order": 11,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["strings-string-fundamentals"],
+  "tags": ["data-structures", "overview", "strings"]
+}

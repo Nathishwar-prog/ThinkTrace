@@ -1,0 +1,28 @@
+{
+  "id": "programming-essentials-functions",
+  "slug": "functions",
+  "moduleId": "module-2",
+  "title": "Functions, parameters, and return values",
+  "description": "A function packages a contract: accepted inputs, output and side effects.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["programming-essentials", "functions"],
+  "prerequisites": ["programming-essentials-loops"],
+  "objectives": [
+    "Explain functions, parameters, and return values using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "programming-essentials-functions-01",
+    "programming-essentials-functions-02",
+    "programming-essentials-functions-03"
+  ],
+  "documentation": ["foundations/pseudocode", "foundations/debugging"],
+  "examples": ["maximum"]
+}

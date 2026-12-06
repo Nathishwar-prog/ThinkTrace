@@ -1,0 +1,28 @@
+{
+  "id": "hashing-hash-fundamentals",
+  "slug": "hash-fundamentals",
+  "moduleId": "module-9",
+  "title": "Hashing and hash functions",
+  "description": "A hash function maps a key to a hash value used to select a bucket.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["hashing", "hash-fundamentals"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain hashing and hash functions using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "hashing-hash-fundamentals-01",
+    "hashing-hash-fundamentals-02",
+    "hashing-hash-fundamentals-03"
+  ],
+  "documentation": ["hashing/maps", "hashing/sets"],
+  "examples": []
+}

@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Dynamic arrays">
+
+A resizable indexed sequence backed by capacity that may exceed its logical length. Geometric growth reserves room for future appends.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Append writes into spare capacity; a full buffer allocates a larger region and copies or moves existing elements. Insertion at i shifts n-i elements; deletion shifts the remaining suffix left.
+
+## Properties and analysis
+
+With geometric growth, total copied elements across n appends form a geometric series bounded by O(n), yielding amortized O(1) append. An individual resize still costs O(n). Capacity growth policy is implementation-specific.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Reallocation can invalidate C++ vector references and iterators. Repeated front deletion remains quadratic across a full sequence even though append is amortized constant.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Insertion, deletion, and dynamic arrays](/learn/arrays/dynamic-arrays)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sliding-window-fixed-window-01",
+    "lessonId": "sliding-window-fixed-window",
+    "type": "numeric",
+    "prompt": "What is the maximum length-3 window sum for [2,1,5,1,3,2]?",
+    "options": [],
+    "answer": 9,
+    "explanation": "For [2,1,5,1,3,2], k=3, initialize sum=8,best=8. Move right: 8-2+1=7; then 7-1+3=9, updating best to 9; then 9-5+2=6. Return 9. For [-5,-2,-4] with k=2, the answer is -6, not zero.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sliding-window-fixed-window-02",
+    "lessonId": "sliding-window-fixed-window",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains fixed-size sliding windows?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "The invariant is sum equals the current k-element window. Removing its leftmost element and adding the next right element establishes the invariant for the next window. Taking the maximum over all visited windows is correct because every valid start is visited."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "The invariant is sum equals the current k-element window. Removing its leftmost element and adding the next right element establishes the invariant for the next window. Taking the maximum over all visited windows is correct because every valid start is visited. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sliding-window-fixed-window-03",
+    "lessonId": "sliding-window-fixed-window",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for fixed-size sliding windows.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "O(n) time, including O(k) initialization and O(n-k) transitions, with O(1) auxiliary space. The brute-force alternative takes O((n-k+1)k). Integer overflow requires a suitable sum type."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Initializing best to zero invents an unavailable empty window on all-negative input. Updating the sum before the first full window creates an off-by-one error. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sliding-window-fixed-window-04",
+    "lessonId": "sliding-window-fixed-window",
+    "type": "trace",
+    "prompt": "Fill the next three rolling sums after the initial 8 for [2,1,5,1,3,2], k=3.",
+    "options": [],
+    "answer": ["7", "9", "6"],
+    "explanation": "Subtract the outgoing and add the incoming values: 8-2+1=7; 7-1+3=9; 9-5+2=6.",
+    "hints": ["Use the input contract and the invariant from this lesson."],
+    "required": false,
+    "version": 1
+  }
+]

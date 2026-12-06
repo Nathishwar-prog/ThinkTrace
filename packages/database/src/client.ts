@@ -1,6 +1,8 @@
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
-import * as schema from "./schema";
+import * as baseSchema from "./schema";
+import * as contentSchema from "./content-schema";
+const schema = { ...baseSchema, ...contentSchema };
 let instance: ReturnType<typeof createDatabase> | undefined;
 export function createDatabase(url: string) {
   const sql = postgres(url, { max: 5, prepare: false });

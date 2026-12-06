@@ -1,0 +1,70 @@
+[
+  {
+    "id": "programming-essentials-conditions-01",
+    "lessonId": "programming-essentials-conditions",
+    "type": "numeric",
+    "prompt": "What is the smallest passing score in the stated contract?",
+    "options": [],
+    "answer": 50,
+    "explanation": "Classify a score: below 0 or above 100 is invalid; otherwise at least 50 is pass; otherwise fail. Inputs -1, 0, 49, 50, 100 and 101 exercise each boundary. Checking pass before validity would incorrectly accept 101.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "programming-essentials-conditions-02",
+    "lessonId": "programming-essentials-conditions",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains conditions and decision-making?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Validation removes values outside the domain. The remaining domain [0,100] splits into [0,49] and [50,100], which are disjoint and exhaustive. Exactly one valid outcome therefore applies."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Validation removes values outside the domain. The remaining domain [0,100] splits into [0,49] and [50,100], which are disjoint and exhaustive. Exactly one valid outcome therefore applies. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "programming-essentials-conditions-03",
+    "lessonId": "programming-essentials-conditions",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for conditions and decision-making.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "A fixed number of comparisons takes O(1) time and space. A chain with n independent rules instead requires an analysis in terms of n."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not confuse assignment with equality in languages that permit assignment in conditions. Be explicit about operator precedence by naming intermediate predicates. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

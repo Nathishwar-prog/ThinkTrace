@@ -18,3 +18,7 @@ Mutations derive identity from the server session, reject unknown input keys, ch
 Admin services enforce the role before querying. Counts use SQL aggregates; the directory uses a 20-row page with stable ordering. Directory views and operator promotion create sanitized audit events.
 
 Future extension points: a content engine can consume curriculum identifiers; progress and learning events already have relational foundations. Visualization, execution workers, mastery and AI remain absent until their approved phases. Do not split into microservices without a concrete operational requirement.
+
+## Phase 2 extension
+
+Phase 2 adds a trusted repository content engine, build-time MDX registry and authenticated learning service. See COURSE_ENGINE.md, PROGRESS_ENGINE.md and SEARCH.md. Published content is rendered on the server; only interaction state and safe question DTOs reach Client Components.

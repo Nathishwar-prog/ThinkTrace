@@ -1,0 +1,96 @@
+## Understanding
+
+An array-like sequence maps integer indices to ordered values. Zero-based indices range from 0 to n-1. The familiar contiguous-cell model directly describes fixed-width C++ arrays, but it is not an accurate universal description of every language’s container. Java arrays have fixed length; ArrayList resizes. Python lists store object references; JavaScript array storage depends on the engine.
+
+<LearningObjectives
+  items={[
+    "Explain array fundamentals, indexing, and representation using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For values [12,7,19,4], index 2 selects 19 and the final valid index is 3. In a simplified contiguous model with base address 1000 and four-byte cells, cell 2 starts at 1008. This is a model of fixed-size cells, not a claim about Python integer object addresses.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Conceptual memory model
+
+<MemoryDiagram values={[12, 7, 19, 4]} />
+
+This diagram models fixed-size indexed cells. Python lists store references, and JavaScript array representation is engine-dependent; the diagram does not expose actual runtime addresses.
+
+## Correctness
+
+For an index i satisfying 0&lt;=i&lt;n, base+i\*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details.
+
+## Complexity
+
+Random access is O(1) for conventional arrays and common dynamic-array containers. Searching for an unknown value is generally O(n). A fixed-size cell model assumes the element width is constant.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Confusing value and index creates wrong accesses. An array of length four does not have an index four; an empty array has no valid index at all.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "For an index i satisfying 0<=i<n, base+i*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details.",
+    "Random access is O(1) for conventional arrays and common dynamic-array containers. Searching for an unknown value is generally O(n). A fixed-size cell model assumes the element width is constant.",
+  ]}
+/>
+
+## Explore the state
+
+<Demo kind="index" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Draw the indices for [8,8,3] and explain why equal values still occupy different positions. Compare Java array length with ArrayList capacity.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. For an index i satisfying 0&lt;=i&lt;n, base+i\*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "An array-like sequence maps integer indices to ordered values.",
+    "For an index i satisfying 0<=i<n, base+i*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details.",
+    "Random access is O(1) for conventional arrays and common dynamic-array containers. Searching for an unknown value is generally O(n). A fixed-size cell model assumes the element width is constant.",
+  ]}
+/>
+
+## Further reading
+
+- [Arrays](/docs/arrays/overview)
+- [Dynamic arrays](/docs/arrays/dynamic)

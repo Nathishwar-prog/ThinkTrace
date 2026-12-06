@@ -1,0 +1,28 @@
+{
+  "id": "strings-string-traversal",
+  "slug": "string-traversal",
+  "moduleId": "module-8",
+  "title": "Traversal and string manipulation",
+  "description": "Traverse text according to the declared character unit.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["strings", "string-traversal"],
+  "prerequisites": ["strings-string-fundamentals"],
+  "objectives": [
+    "Explain traversal and string manipulation using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "strings-string-traversal-01",
+    "strings-string-traversal-02",
+    "strings-string-traversal-03"
+  ],
+  "documentation": ["strings/overview"],
+  "examples": []
+}

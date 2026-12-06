@@ -1,0 +1,70 @@
+[
+  {
+    "id": "basic-problem-solving-edge-cases-01",
+    "lessonId": "basic-problem-solving-edge-cases",
+    "type": "numeric",
+    "prompt": "What maximum should the negative test [-7,-2] return?",
+    "options": [],
+    "answer": -2,
+    "explanation": "For maximum on nonempty arrays, use [5], [-7,-2], [4,4], [1,9,3] and [9,3,1]. Expected results are 5,-2,4,9,9. The negative test detects an accumulator initialized to zero; the singleton test detects a scan that forgets its initial candidate.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "basic-problem-solving-edge-cases-02",
+    "lessonId": "basic-problem-solving-edge-cases",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains examples, edge cases, and test design?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Each test is chosen to falsify a particular assumption, not to prove universal correctness. Combine examples with an invariant proof. Metamorphic properties add checks: appending a value no larger than the maximum must not increase it."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Each test is chosen to falsify a particular assumption, not to prove universal correctness. Combine examples with an invariant proof. Metamorphic properties add checks: appending a value no larger than the maximum must not increase it. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "basic-problem-solving-edge-cases-03",
+    "lessonId": "basic-problem-solving-edge-cases",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for examples, edge cases, and test design.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Running k tests of length n costs O(kn) for a linear algorithm. Test-generation and oracle costs belong in verification tooling, not in the learner algorithm\u2019s complexity claim."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not calculate expected values by calling the same function under test. Passing a large random sample does not establish correctness at untested boundaries. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

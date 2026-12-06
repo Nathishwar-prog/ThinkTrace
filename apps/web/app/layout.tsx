@@ -36,3 +36,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+import "katex/dist/katex.min.css";

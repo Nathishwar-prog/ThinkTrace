@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sorting-divide-conquer-sort-01",
+    "lessonId": "sorting-divide-conquer-sort",
+    "type": "numeric",
+    "prompt": "How many values are in the merge of [1,4] and [2,3]?",
+    "options": [],
+    "answer": 4,
+    "explanation": "Merge [1,4] and [2,3]: compare 1 and 2, output 1; compare 4 and 2, output 2; compare 4 and 3, output 3; append remaining 4. Result [1,2,3,4]. Recursively splitting a four-element input reaches singletons, which are already sorted.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "sorting-divide-conquer-sort-02",
+    "lessonId": "sorting-divide-conquer-sort",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains merge sort and an introduction to quicksort?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "During merge, the output contains the smallest consumed values in sorted order, and each remaining half stays sorted. Selecting the smaller front value preserves the invariant. Recursion terminates because each nontrivial half is smaller. Quicksort additionally needs a partition invariant."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "During merge, the output contains the smallest consumed values in sorted order, and each remaining half stays sorted. Selecting the smaller front value preserves the invariant. Recursion terminates because each nontrivial half is smaller. Quicksort additionally needs a partition invariant. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "sorting-divide-conquer-sort-03",
+    "lessonId": "sorting-divide-conquer-sort",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for merge sort and an introduction to quicksort.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Merge sort is Theta(n log n) time with O(n) auxiliary array storage and O(log n) recursion depth. Standard quicksort has expected O(n log n) with randomized pivots but O(n\u00b2) worst case and potentially O(n) stack depth."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not claim randomized quicksort eliminates the worst case. Choosing the left item on equal merge keys preserves stability; ordinary in-place quicksort is usually unstable. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

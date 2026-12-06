@@ -1,0 +1,91 @@
+## Understanding
+
+Recognize pointer patterns by their invariant, not by the number of index variables. Opposite pointers shrink a candidate interval; read/write pointers preserve a compacted prefix; two sorted-input cursors merge ordered streams. Choose a pattern only after identifying what information permits movement without losing a valid answer.
+
+<LearningObjectives
+  items={[
+    "Explain two-pointer pattern recognition using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+Merge sorted [1,4,6] and [2,3,7]. Compare front values and append the smaller: 1,2,3,4,6, then remaining 7. Each cursor advances only when its value is emitted. A merged output contains six values; neither input cursor needs to move backward.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset.
+
+## Complexity
+
+Merging lengths n and m takes O(n+m) time and O(n+m) output space, with O(1) cursor state. Pair-sum pointers instead use O(1) output when returning one pair.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+For an unsorted pair-sum query with original-index output, a hash map may be more suitable. Do not sort away information without retaining a mapping.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset.",
+    "Merging lengths n and m takes O(n+m) time and O(n+m) output space, with O(1) cursor state. Pair-sum pointers instead use O(1) output when returning one pair.",
+  ]}
+/>
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="merge" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Compare merging streams, reversing an array and removing duplicates. Write the invariant for each and explain why their pointer updates differ.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Recognize pointer patterns by their invariant, not by the number of index variables.",
+    "At each step, the smaller available front is no greater than any unconsumed value in either sorted input. Appending it preserves output order. Each input value is emitted once, preserving the combined multiset.",
+    "Merging lengths n and m takes O(n+m) time and O(n+m) output space, with O(1) cursor state. Pair-sum pointers instead use O(1) output when returning one pair.",
+  ]}
+/>
+
+## Further reading
+
+- [Two pointers](/docs/patterns/two-pointers)

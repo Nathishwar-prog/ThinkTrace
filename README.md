@@ -2,9 +2,12 @@
 
 **Learn the logic. Trace the thinking. Master the solution.**
 
-ThinkTrace is a DSA learning platform built around independent reasoning. This release implements **Phase 1: Application Foundation**. See [phase status](docs/PHASE_01_REPORT.md) before extending it.
+ThinkTrace is a DSA learning platform built around independent reasoning. This workspace implements **Phases 1 and 2: Application Foundation and Course/Documentation Engine**. See [phase status](docs/PHASE_01_REPORT.md) before extending it.
 
 ## Available now
+
+- Eleven published course modules, forty-four lessons, twenty-two reference articles, multilingual examples and 139 knowledge checks.
+- Saved lesson progress, deterministic recommendations, content search, bookmarks and private notes.
 
 - Responsive public website, light/dark/system themes and interactive binary-search demonstration.
 - PostgreSQL-backed registration, email verification, password recovery, persistent sessions and role authorization.
@@ -12,7 +15,7 @@ ThinkTrace is a DSA learning platform built around independent reasoning. This r
 - Six curriculum levels, forty planned modules, validated prerequisites, search, filters and details.
 - Admin overview, paginated user directory and read-only curriculum preview.
 
-Courses, full visualizers, code execution, submissions, mastery, revision and AI are **upcoming**, not implemented learning engines. No fictional progress or analytics are shown.
+Courses, documentation, knowledge checks, progress, bookmarks and notes are implemented in Phase 2. Full visualizers, code execution, submissions, mastery, revision and AI remain upcoming. See [Phase 2 report](docs/PHASE_02_REPORT.md) for actual verification status.
 
 ## Stack and prerequisites
 
@@ -32,6 +35,8 @@ Copy `.env.example` to `.env`. Set a unique local database password in `POSTGRES
 docker compose up -d
 pnpm db:migrate
 pnpm db:seed
+pnpm content:manifest
+pnpm content:sync
 pnpm dev
 ```
 
@@ -87,3 +92,7 @@ Before E2E, build the app and install Playwright Chromium with `pnpm exec playwr
 - Migration URL: use a direct connection when the hosted pooler does not support migration operations.
 
 No production deployment is included or authorized by this release.
+
+## Content development
+
+Run `pnpm content:validate`, `pnpm content:manifest`, `pnpm content:index`, `pnpm content:check-examples` and `pnpm content:sync`. Build regenerates the trusted content registry. See [authoring](docs/CONTENT_AUTHORING.md), [course engine](docs/COURSE_ENGINE.md) and [progress](docs/PROGRESS_ENGINE.md). Java 21, Python 3, Node and a C++17 compiler are required to verify all repository examples.

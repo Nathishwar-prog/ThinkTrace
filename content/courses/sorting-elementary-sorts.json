@@ -1,0 +1,28 @@
+{
+  "id": "sorting-elementary-sorts",
+  "slug": "elementary-sorts",
+  "moduleId": "module-14",
+  "title": "Bubble sort and selection sort",
+  "description": "Bubble sort compares adjacent elements and swaps inversions, moving a large element toward the end each pass.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["sorting", "elementary-sorts"],
+  "prerequisites": ["sorting-sorting-fundamentals"],
+  "objectives": [
+    "Explain bubble sort and selection sort using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "sorting-elementary-sorts-01",
+    "sorting-elementary-sorts-02",
+    "sorting-elementary-sorts-03"
+  ],
+  "documentation": ["sorting/bubble-selection", "sorting/insertion"],
+  "examples": ["elementary-sorts"]
+}

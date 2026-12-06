@@ -1,0 +1,28 @@
+{
+  "id": "arrays-dynamic-arrays",
+  "slug": "dynamic-arrays",
+  "moduleId": "module-7",
+  "title": "Insertion, deletion, and dynamic arrays",
+  "description": "A dynamic array distinguishes logical length from allocated capacity.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["arrays", "dynamic-arrays"],
+  "prerequisites": ["arrays-array-traversal"],
+  "objectives": [
+    "Explain insertion, deletion, and dynamic arrays using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "arrays-dynamic-arrays-01",
+    "arrays-dynamic-arrays-02",
+    "arrays-dynamic-arrays-03"
+  ],
+  "documentation": ["arrays/overview", "arrays/dynamic"],
+  "examples": []
+}

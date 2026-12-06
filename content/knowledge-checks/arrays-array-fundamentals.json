@@ -1,0 +1,70 @@
+[
+  {
+    "id": "arrays-array-fundamentals-01",
+    "lessonId": "arrays-array-fundamentals",
+    "type": "numeric",
+    "prompt": "Which value is stored at index 2 in [12,7,19,4]?",
+    "options": [],
+    "answer": 19,
+    "explanation": "For values [12,7,19,4], index 2 selects 19 and the final valid index is 3. In a simplified contiguous model with base address 1000 and four-byte cells, cell 2 starts at 1008. This is a model of fixed-size cells, not a claim about Python integer object addresses.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "arrays-array-fundamentals-02",
+    "lessonId": "arrays-array-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains array fundamentals, indexing, and representation?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "For an index i satisfying 0<=i<n, base+i*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "For an index i satisfying 0<=i<n, base+i*width identifies the ith fixed-width cell. Bounds validation prevents selecting a cell outside the sequence. Container implementations can provide the same indexing interface with different internal details. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "arrays-array-fundamentals-03",
+    "lessonId": "arrays-array-fundamentals",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for array fundamentals, indexing, and representation.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Random access is O(1) for conventional arrays and common dynamic-array containers. Searching for an unknown value is generally O(n). A fixed-size cell model assumes the element width is constant."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Confusing value and index creates wrong accesses. An array of length four does not have an index four; an empty array has no valid index at all. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

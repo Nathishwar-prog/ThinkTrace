@@ -15,6 +15,9 @@ export type Module = {
   difficulty: string;
   releaseStatus: string;
   prerequisites: string[];
+  lessonCount?: number;
+  completedLessons?: number;
+  estimatedMinutes?: number | null;
 };
 export const levels: Level[] = [
   {

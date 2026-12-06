@@ -1,0 +1,14 @@
+{
+  "id": "docs-foundations-pseudocode",
+  "slug": "foundations/pseudocode",
+  "title": "Algorithm and pseudocode reference",
+  "description": "An algorithm is a finite, unambiguous procedure for a specified class of inputs. Pseudocode communicates its logic without committing to a programming language.",
+  "category": "foundations",
+  "order": 2,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["basic-problem-solving-dry-runs"],
+  "tags": ["foundations", "pseudocode", "algorithm and pseudocode reference"]
+}

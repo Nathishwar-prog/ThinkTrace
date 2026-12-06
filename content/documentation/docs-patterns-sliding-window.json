@@ -1,0 +1,14 @@
+{
+  "id": "docs-patterns-sliding-window",
+  "slug": "patterns/sliding-window",
+  "title": "Sliding window",
+  "description": "Maintain state for a contiguous interval while its boundaries move. Fixed-size and variable-size windows use different movement rules.",
+  "category": "patterns",
+  "order": 22,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["sliding-window-window-limitations"],
+  "tags": ["patterns", "sliding-window", "sliding window"]
+}

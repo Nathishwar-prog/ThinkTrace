@@ -1,0 +1,18 @@
+{
+  "id": "docs-foundations-computational-thinking",
+  "slug": "foundations/computational-thinking",
+  "title": "Computational thinking reference",
+  "description": "A method for expressing a problem as precise data, constraints and transformations. Decomposition separates tasks, abstraction retains relevant information, pattern recognition compares structure, and algorithm design specifies transitions.",
+  "category": "foundations",
+  "order": 1,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["computational-thinking-thinking"],
+  "tags": [
+    "foundations",
+    "computational-thinking",
+    "computational thinking reference"
+  ]
+}

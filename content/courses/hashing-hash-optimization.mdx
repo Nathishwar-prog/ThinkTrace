@@ -1,0 +1,105 @@
+## Understanding
+
+Complement lookup replaces repeated pair scans with stored information about earlier values. For a target t and current value x, ask whether t-x has already appeared. Store indices when the output requires positions. The order of lookup and insertion determines whether one element can incorrectly pair with itself.
+
+<LearningObjectives
+  items={[
+    "Explain hashing-based problem optimization using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For [2,7,11,15] and target 9, index 0 has value 2 and no earlier complement 7; store 2->0. At index 1, value 7 needs complement 2, found at index 0. Return [0,1]. For [3] and target 6, lookup before insertion correctly finds no pair.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair.
+
+## Complexity
+
+Expected O(n) time and O(n) space versus O(n²) time and O(1) space for pair enumeration. The map approach does not require sorted input and can preserve original indices.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Inserting before lookup permits self-pairing. Decide whether any pair is acceptable and whether duplicate values should retain their first or latest position.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair.",
+    "Expected O(n) time and O(n) space versus O(n\u00b2) time and O(1) space for pair enumeration. The map approach does not require sorted input and can preserve original indices.",
+  ]}
+/>
+
+## Algorithm and pseudocode
+
+Use the declared input contract from the worked example. These language-independent steps expose the state transition; the complete programs below show language-specific syntax.
+
+```text
+SET seen TO empty map
+FOR EACH index i AND value x
+    IF seen contains target - x
+        RETURN seen[target - x], i
+    STORE x -> i in seen
+RETURN no pair
+```
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="two-sum" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Find all distinct value pairs summing to a target. Explain why reporting all index pairs may require quadratic output even with hashing.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Complement lookup replaces repeated pair scans with stored information about earlier values.",
+    "At index i, the map contains only earlier positions. A found complement creates two distinct indices and the required sum. If a valid pair exists, its later endpoint will find the earlier one unless the algorithm already returned another valid pair.",
+    "Expected O(n) time and O(n) space versus O(n\u00b2) time and O(1) space for pair enumeration. The map approach does not require sorted input and can preserve original indices.",
+  ]}
+/>
+
+## Further reading
+
+- [Hash maps](/docs/hashing/maps)
+- [Hash sets](/docs/hashing/sets)

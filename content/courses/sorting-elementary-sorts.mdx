@@ -1,0 +1,92 @@
+## Understanding
+
+Bubble sort compares adjacent elements and swaps inversions, moving a large element toward the end each pass. Selection sort finds the minimum of the unsorted suffix and places it at the next output position. Both are quadratic in general, but their data movement and stability differ.
+
+<LearningObjectives
+  items={[
+    "Explain bubble sort and selection sort using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+A bubble pass over [3,1,2] swaps 3 with 1 to get [1,3,2], then 3 with 2 to get [1,2,3]. Selection sort scans all three values, selects 1 and swaps it with 3, obtaining [1,3,2] after its first pass.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset.
+
+## Complexity
+
+Both have O(n²) worst-case time and O(1) auxiliary space. Selection uses Theta(n²) comparisons even when sorted, but only O(n) swaps. Bubble with an early-exit flag has O(n) best-case time.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Bubble is stable when equal values are not swapped. Ordinary selection sort can move equal records past one another and is not stable.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset.",
+    "Both have O(n\u00b2) worst-case time and O(1) auxiliary space. Selection uses Theta(n\u00b2) comparisons even when sorted, but only O(n) swaps. Bubble with an early-exit flag has O(n) best-case time.",
+  ]}
+/>
+
+## Implementation
+
+These repository-authored programs use fixed demonstration inputs. Copy them into your own environment; this page does not execute learner code.
+
+<CodeExample id="elementary-sorts" />
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Trace labeled equal values to demonstrate selection-sort instability. Explain why adjacent strict-inversion swaps preserve bubble-sort stability.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Bubble sort compares adjacent elements and swaps inversions, moving a large element toward the end each pass.",
+    "After a bubble pass, the largest remaining value reaches the suffix boundary. After a selection pass, the prefix gains its smallest remaining value. Shrinking the unsorted region eventually orders all positions while swaps preserve the multiset.",
+    "Both have O(n\u00b2) worst-case time and O(1) auxiliary space. Selection uses Theta(n\u00b2) comparisons even when sorted, but only O(n) swaps. Bubble with an early-exit flag has O(n) best-case time.",
+  ]}
+/>
+
+## Further reading
+
+- [Bubble and selection sort](/docs/sorting/bubble-selection)
+- [Insertion sort](/docs/sorting/insertion)

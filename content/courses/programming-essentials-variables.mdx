@@ -1,0 +1,86 @@
+## Understanding
+
+A variable gives a name to a value or reference. Its type determines which operations are meaningful and how results are represented. Java and C++ integer types have fixed ranges; Python integers grow as needed; JavaScript Number exactly represents integers only through its safe-integer range. A mathematical formula and a machine expression can therefore behave differently.
+
+<LearningObjectives
+  items={[
+    "Explain variables, data types, and expressions using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For integer values 7 and 2, Java and C++ integer division produce 3. Python / produces 3.5 while // produces 3. JavaScript / produces 3.5. For negative operands, Python floor division differs from truncation toward zero. Decide whether your algorithm needs a quotient, a real ratio or a remainder.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+An expression implements the mathematical step only under its numeric contract. Bounding inputs and choosing an adequate representation establishes that intermediate values remain valid, not merely the final answer.
+
+## Complexity
+
+Fixed-width arithmetic is modeled as O(1). Operations on arbitrarily large integers depend on bit length; that cost cannot always be ignored.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not use a floating-point equality check for arbitrary decimal financial values. Avoid assuming C++ signed overflow wraps safely; it is undefined behavior.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "An expression implements the mathematical step only under its numeric contract. Bounding inputs and choosing an adequate representation establishes that intermediate values remain valid, not merely the final answer.",
+    "Fixed-width arithmetic is modeled as O(1). Operations on arbitrarily large integers depend on bit length; that cost cannot always be ignored.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Specify a safe type for summing one million integers of magnitude at most one million in each supported language.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. An expression implements the mathematical step only under its numeric contract. Bounding inputs and choosing an adequate representation establishes that intermediate values remain valid, not merely the final answer. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A variable gives a name to a value or reference.",
+    "An expression implements the mathematical step only under its numeric contract. Bounding inputs and choosing an adequate representation establishes that intermediate values remain valid, not merely the final answer.",
+    "Fixed-width arithmetic is modeled as O(1). Operations on arbitrarily large integers depend on bit length; that cost cannot always be ignored.",
+  ]}
+/>
+
+## Further reading
+
+- [Algorithm and pseudocode reference](/docs/foundations/pseudocode)
+- [Debugging and dry-run techniques](/docs/foundations/debugging)

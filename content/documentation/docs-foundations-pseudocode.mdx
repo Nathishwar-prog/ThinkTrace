@@ -1,0 +1,33 @@
+## Definition
+
+<ConceptDefinition title="Algorithm and pseudocode reference">
+
+An algorithm is a finite, unambiguous procedure for a specified class of inputs. Pseudocode communicates its logic without committing to a programming language.
+
+</ConceptDefinition>
+
+## Operations and examples
+
+Write REQUIRE for preconditions, initialize state explicitly, use indentation for control flow, and state RETURN values. Example: total &lt;- 0; FOR each x in values: total &lt;- total+x; RETURN total. The empty sequence returns 0.
+
+## Properties and analysis
+
+Document whether interval bounds are inclusive, whether division floors, and whether a procedure mutates input. A pseudocode assignment is not an equality assertion. Avoid leaving a step such as “find efficiently” where the algorithm should be.
+
+## Limitations and pitfalls
+
+<Callout kind="warning" title="Contract and implementation boundaries">
+
+Pseudocode is not executable source. Its operations need a cost model and numeric assumptions before complexity and overflow claims can be assessed.
+
+</Callout>
+
+## Review checklist
+
+Before using this reference in an implementation, write down the input representation, the required output and whether mutation is permitted. Check the assumptions behind the complexity statement. Use a boundary example and a representative ordinary example to verify that your chosen operation matches the contract. Resource bounds describe a model; measure real workloads separately when latency or memory limits matter.
+
+## Related lessons
+
+- [Study Pseudocode, dry runs, and debugging](/learn/basic-problem-solving/dry-runs)
+
+This reference is independent of course completion. Reading it does not change your lesson status.

@@ -1,0 +1,86 @@
+## Understanding
+
+Pseudocode exposes logic without language syntax distractions. A dry run records state changes in a table, including loop conditions and output. Debugging then compares the observed transition with the intended invariant. Find the earliest divergence rather than patching only the final wrong answer.
+
+<LearningObjectives
+  items={[
+    "Explain pseudocode, dry runs, and debugging using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+To count positive values in [-1,4,0,2], start count=0. After each item the counts are 0,1,1,2. If the condition is value>=0, the count after zero becomes 2 and the final count 3. That third row pinpoints the wrong boundary predicate.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible.
+
+## Complexity
+
+The scan is Theta(n) time and O(1) working space. Writing a full dry-run table uses O(n) explanatory output, which is not required by the actual algorithm.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Printing only the final result hides the first wrong transition. Avoid changing several conditions at once; retain a failing test before applying a fix.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible.",
+    "The scan is Theta(n) time and O(1) working space. Writing a full dry-run table uses O(n) explanatory output, which is not required by the actual algorithm.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Dry-run a loop with i&lt;=n on a three-element array. Identify the exact iteration at which the access becomes invalid.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Pseudocode exposes logic without language syntax distractions.",
+    "The invariant is count equals the number of strictly positive values in the processed prefix. The correct predicate extends the count exactly for qualifying values. A table containing values and counts makes violations local and visible.",
+    "The scan is Theta(n) time and O(1) working space. Writing a full dry-run table uses O(n) explanatory output, which is not required by the actual algorithm.",
+  ]}
+/>
+
+## Further reading
+
+- [Algorithm and pseudocode reference](/docs/foundations/pseudocode)
+- [Debugging and dry-run techniques](/docs/foundations/debugging)

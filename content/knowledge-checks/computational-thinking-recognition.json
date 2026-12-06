@@ -1,0 +1,70 @@
+[
+  {
+    "id": "computational-thinking-recognition-01",
+    "lessonId": "computational-thinking-recognition",
+    "type": "numeric",
+    "prompt": "How many times does 4 occur in [4,2,4,3,2,4]?",
+    "options": [],
+    "answer": 3,
+    "explanation": "To report the most frequent value in [4,2,4,3,2,4], process values into counts: after two entries {4:1,2:1}; after four {4:2,2:1,3:1}; finally {4:3,2:2,3:1}. The mode is 4. A tie rule is needed for other inputs; choose the first value to reach the final maximum.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "computational-thinking-recognition-02",
+    "lessonId": "computational-thinking-recognition",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains pattern recognition and algorithmic reasoning?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "After processing a prefix, each stored count equals its occurrences in that prefix. Updating only the current value preserves the invariant. Examining the completed counts identifies a maximum, with the specified tie rule applied separately."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "After processing a prefix, each stored count equals its occurrences in that prefix. Updating only the current value preserves the invariant. Examining the completed counts identifies a maximum, with the specified tie rule applied separately. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "computational-thinking-recognition-03",
+    "lessonId": "computational-thinking-recognition",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for pattern recognition and algorithmic reasoning.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Expected O(n) time and O(u) space with a hash table, where u is the number of distinct values. Expected bounds assume suitable hashing; collisions can worsen performance."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not apply binary search merely because the question asks to find something. A usable order or monotone predicate is essential. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

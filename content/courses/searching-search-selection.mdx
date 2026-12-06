@@ -1,0 +1,86 @@
+## Understanding
+
+Select search by workload and structure. A one-off query on an unsorted short list may favor a scan. Repeated queries on stable sorted data can justify binary search. A hash index offers expected fast exact lookup at a memory cost but does not directly answer ordered range questions.
+
+<LearningObjectives
+  items={[
+    "Explain selecting search algorithms and avoiding errors using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+For 1,000 queries over an unchanged list of 1,000 values, scanning can make about one million comparisons in the worst case. Sorting once and binary-searching each query uses O(n log n + q log n) comparison work. The decision also depends on updates and the need to retain original order.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy.
+
+## Complexity
+
+Linear search is O(n) per query. Sorted-array search is O(log n) per query after preprocessing; insertions can cost O(n). Hash exact lookup is expected O(1), with O(n) extra storage.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not count only query cost while hiding preprocessing or maintenance. A successful sample lookup does not establish that an input is sorted.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy.",
+    "Linear search is O(n) per query. Sorted-array search is O(log n) per query after preprocessing; insertions can cost O(n). Hash exact lookup is expected O(1), with O(n) extra storage.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Compare a frequently updated contact directory with a read-only sorted dictionary. State which operations dominate each workload.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "Select search by workload and structure.",
+    "The chosen preprocessing must preserve the information required by the query contract. Storing original indices alongside values can retain positional meaning after sorting; otherwise a found index refers to the sorted copy.",
+    "Linear search is O(n) per query. Sorted-array search is O(log n) per query after preprocessing; insertions can cost O(n). Hash exact lookup is expected O(1), with O(n) extra storage.",
+  ]}
+/>
+
+## Further reading
+
+- [Linear search](/docs/searching/linear)
+- [Binary search](/docs/searching/binary)

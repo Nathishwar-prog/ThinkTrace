@@ -1,0 +1,70 @@
+[
+  {
+    "id": "complexity-analysis-space-tradeoffs-01",
+    "lessonId": "complexity-analysis-space-tradeoffs",
+    "type": "numeric",
+    "prompt": "How many distinct values are in [3,1,3]?",
+    "options": [],
+    "answer": 2,
+    "explanation": "To detect duplicates in [3,1,3], compare every pair using counters, or insert values into a set and stop when 3 is seen again. The pair method retains constant state; the set retains distinct values. Both return true, but they spend resources differently.",
+    "hints": [
+      "Trace the stated input by hand before computing the result.",
+      "Check the final state in the worked example."
+    ],
+    "required": true,
+    "version": 1,
+    "tolerance": 0
+  },
+  {
+    "id": "complexity-analysis-space-tradeoffs-02",
+    "lessonId": "complexity-analysis-space-tradeoffs",
+    "type": "single-choice",
+    "prompt": "Which statement correctly explains space complexity and trade-offs?",
+    "options": [
+      {
+        "id": "reason",
+        "text": "Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input."
+      },
+      {
+        "id": "samples",
+        "text": "A few successful sample inputs are sufficient to prove all allowed inputs work."
+      },
+      {
+        "id": "speed",
+        "text": "A faster observed runtime proves the output is correct."
+      }
+    ],
+    "answer": "reason",
+    "explanation": "Pair enumeration covers every possible duplicate pair. The set method maintains exactly the values in the processed prefix, so membership of the next value proves a prior occurrence. Neither method requires sorted input. Tests provide evidence, while the invariant explains all inputs satisfying the contract.",
+    "hints": [
+      "Look for the statement that relates the maintained state to the contract."
+    ],
+    "required": true,
+    "version": 1
+  },
+  {
+    "id": "complexity-analysis-space-tradeoffs-03",
+    "lessonId": "complexity-analysis-space-tradeoffs",
+    "type": "multiple-selection",
+    "prompt": "Select both sound review actions for space complexity and trade-offs.",
+    "options": [
+      {
+        "id": "contract",
+        "text": "Check that the worked input satisfies the stated assumptions."
+      },
+      {
+        "id": "cost",
+        "text": "Pair checking has O(n\u00b2) worst-case time and O(1) auxiliary space. Hash-set detection has expected O(n) time and O(n) space, with hashing assumptions and possible worse collision behavior."
+      },
+      {
+        "id": "ignore",
+        "text": "Skip boundary tests when a typical example passes."
+      }
+    ],
+    "answer": ["contract", "cost"],
+    "explanation": "Do not call recursive merge sort O(1) space because each individual frame holds few variables. Count all live frames and temporary arrays. Review assumptions and resource claims together; neither replaces boundary testing.",
+    "hints": ["There are two correct selections."],
+    "required": true,
+    "version": 1
+  }
+]

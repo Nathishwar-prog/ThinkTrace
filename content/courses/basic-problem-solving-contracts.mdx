@@ -1,0 +1,86 @@
+## Understanding
+
+A problem statement becomes actionable when inputs, outputs, constraints and assumptions are explicit. Ask whether duplicates count, whether order matters, whether input may be changed and how absence is reported. Constraints guide feasible algorithms but do not choose one without a correctness argument.
+
+<LearningObjectives
+  items={[
+    "Explain understanding statements and constraints using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below.",
+  ]}
+/>
+
+## Worked example
+
+Find the second-largest distinct value in [8,8,3,5]. Distinct values are [8,3,5], so the answer is 5, not 8. For [4,4], there is no second distinct value. An optional result is clearer than a magic number that could also be valid data.
+
+<StepByStep
+  items={[
+    "State the input and required output before choosing operations.",
+    "Record the initial state and each meaningful transition from the example.",
+    "Check the stopping condition and compare the result with the contract.",
+  ]}
+/>
+
+## Correctness
+
+A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information.
+
+## Complexity
+
+Sorting gives O(n log n) comparison time; a careful two-candidate scan gives O(n) time and O(1) extra space. The choice follows from the distinctness contract.
+
+## Common mistakes
+
+<Callout kind="warning" title="Check this assumption">
+
+Do not silently strengthen the contract by assuming positive values or nonempty input. Sentinel values such as -1 can collide with valid answers.
+
+</Callout>
+
+## Guided reasoning
+
+Begin with the contract in the worked example. Predict its result before following the trace. Identify which state describes the work already completed and which input remains unprocessed. Write down a boundary case that could falsify your reasoning. The purpose of the trace is to explain the transition, not merely to copy its final answer.
+
+<ProgressiveHint
+  hints={[
+    "Restate the required output without mentioning an implementation.",
+    "A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information.",
+    "Sorting gives O(n log n) comparison time; a careful two-candidate scan gives O(n) time and O(1) extra space. The choice follows from the distinctness contract.",
+  ]}
+/>
+
+## Practice
+
+<PracticeTask title="Try it independently">
+
+Write the input/output contract for returning any two indices whose values sum to a target. Explain whether one index may be used twice.
+
+Write your own contract, small examples and edge cases. Begin with a direct correct procedure. Identify repeated work before optimizing. State an invariant and termination argument, then analyze time and auxiliary space separately. Finally explain one situation where the approach would be inappropriate. Actual user-code execution arrives in Phase 4; use your own development tools to test an implementation.
+
+</PracticeTask>
+
+<RevealSolution title="Review the reasoning after your attempt">
+
+A defensible answer must preserve the stated contract. A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information. For the transfer task, identify exactly which part of this argument still applies and which assumption changes. A different contract can require a different algorithm; matching this example's syntax is not the goal.
+
+</RevealSolution>
+
+## Knowledge checks
+
+Answer the checks below, review the feedback, and retry if needed. Completion records these learning activities; it does not certify independent coding mastery.
+
+## Summary
+
+<KeyTakeaways
+  items={[
+    "A problem statement becomes actionable when inputs, outputs, constraints and assumptions are explicit.",
+    "A specification fixes the set of acceptable answers before implementation. Removing duplicate values conceptually clarifies which ranked elements count; an implementation need not physically create that set if it maintains the same information.",
+    "Sorting gives O(n log n) comparison time; a careful two-candidate scan gives O(n) time and O(1) extra space. The choice follows from the distinctness contract.",
+  ]}
+/>
+
+## Further reading
+
+- [Algorithm and pseudocode reference](/docs/foundations/pseudocode)
+- [Debugging and dry-run techniques](/docs/foundations/debugging)

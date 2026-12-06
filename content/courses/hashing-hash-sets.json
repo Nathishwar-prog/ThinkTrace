@@ -1,0 +1,28 @@
+{
+  "id": "hashing-hash-sets",
+  "slug": "hash-sets",
+  "moduleId": "module-9",
+  "title": "Hash sets, collisions, and counting",
+  "description": "A set stores membership without a separate associated value.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["hashing", "hash-sets"],
+  "prerequisites": ["hashing-hash-maps"],
+  "objectives": [
+    "Explain hash sets, collisions, and counting using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "hashing-hash-sets-01",
+    "hashing-hash-sets-02",
+    "hashing-hash-sets-03"
+  ],
+  "documentation": ["hashing/maps", "hashing/sets"],
+  "examples": ["first-unique"]
+}

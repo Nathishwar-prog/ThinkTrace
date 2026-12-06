@@ -1,0 +1,14 @@
+{
+  "id": "docs-hashing-maps",
+  "slug": "hashing/maps",
+  "title": "Hash maps",
+  "description": "A mapping from distinct keys to associated values, organized through hashing and collision resolution.",
+  "category": "data-structures",
+  "order": 12,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["hashing-hash-maps"],
+  "tags": ["data-structures", "maps", "hash maps"]
+}

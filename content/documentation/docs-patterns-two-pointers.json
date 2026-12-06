@@ -1,0 +1,14 @@
+{
+  "id": "docs-patterns-two-pointers",
+  "slug": "patterns/two-pointers",
+  "title": "Two pointers",
+  "description": "Coordinate two positions to maintain a useful invariant while reducing repeated work.",
+  "category": "patterns",
+  "order": 21,
+  "difficulty": "beginner",
+  "status": "PUBLISHED",
+  "version": 1,
+  "revisionType": "editorial",
+  "relatedLessons": ["two-pointers-pointer-selection"],
+  "tags": ["patterns", "two-pointers", "two pointers"]
+}

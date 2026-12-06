@@ -1,0 +1,28 @@
+{
+  "id": "hashing-hash-maps",
+  "slug": "hash-maps",
+  "moduleId": "module-9",
+  "title": "Hash maps and key-value storage",
+  "description": "A map associates a unique key with a value.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["hashing", "hash-maps"],
+  "prerequisites": ["hashing-hash-fundamentals"],
+  "objectives": [
+    "Explain hash maps and key-value storage using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": ["java", "python", "cpp", "javascript"],
+  "requiredKnowledgeChecks": [
+    "hashing-hash-maps-01",
+    "hashing-hash-maps-02",
+    "hashing-hash-maps-03"
+  ],
+  "documentation": ["hashing/maps", "hashing/sets"],
+  "examples": ["frequency"]
+}

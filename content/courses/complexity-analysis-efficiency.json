@@ -1,0 +1,28 @@
+{
+  "id": "complexity-analysis-efficiency",
+  "slug": "efficiency",
+  "moduleId": "module-4",
+  "title": "Introduction to algorithm efficiency",
+  "description": "Efficiency describes how resource use grows with input size.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "PUBLISHED",
+  "revisionType": "editorial",
+  "tags": ["complexity-analysis", "efficiency"],
+  "prerequisites": [],
+  "objectives": [
+    "Explain introduction to algorithm efficiency using a concrete example.",
+    "Justify the stated algorithm or procedure and identify its assumptions.",
+    "Choose tests that expose the common mistakes described below."
+  ],
+  "languages": [],
+  "requiredKnowledgeChecks": [
+    "complexity-analysis-efficiency-01",
+    "complexity-analysis-efficiency-02",
+    "complexity-analysis-efficiency-03"
+  ],
+  "documentation": ["complexity/big-o", "complexity/omega-theta"],
+  "examples": []
+}
